@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Plomberie — Cours CSVCPTH</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f172a;
+  --bg2: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --cyan: #06b6d4;
+  --orange: #f97316;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #fbbf24;
+  --purple: #a855f7;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); font-size:16px; }
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top:0; z-index:100;
+  background: rgba(15,23,42,0.96);
+  border-bottom: 2px solid var(--cyan);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 1rem;
+  display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center;
+}
+.nav-btn {
+  font-family:'Nunito',sans-serif; font-weight:700; font-size:0.72rem;
+  padding: 0.4rem 0.9rem; border-radius:2rem;
+  border: 1.5px solid var(--border);
+  background: transparent; color: var(--muted);
+  cursor: pointer; transition: all 0.2s; letter-spacing:0.04em;
+  text-transform: uppercase;
+}
+.nav-btn:hover { border-color:var(--cyan); color:var(--text); }
+.nav-btn.active { background:var(--cyan); border-color:var(--cyan); color:#0f172a; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1040 50%, #0f172a 100%);
+  text-align: center; padding: 3rem 1.5rem 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.hero-badge {
+  display:inline-block; font-size:0.72rem; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--cyan); background:rgba(6,182,212,0.1);
+  border:1px solid rgba(6,182,212,0.3);
+  padding:0.3rem 1rem; border-radius:2rem; margin-bottom:1rem;
+}
+.hero h1 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size: clamp(3.5rem,10vw,6.5rem);
+  letter-spacing:0.06em; line-height:1;
+  color:#fff; margin-bottom:0.4rem;
+}
+.hero h1 span { color:var(--cyan); }
+.hero p { color:var(--muted); font-size:1rem; max-width:560px; margin:0 auto; line-height:1.6; }
+
+/* ── SECTIONS ── */
+.section { display:none; max-width:860px; margin:0 auto; padding:2rem 1rem 4rem; }
+.section.active { display:block; animation: fadeUp 0.35s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+.section-tag {
+  display:inline-block; font-size:0.68rem; font-weight:800;
+  letter-spacing:0.12em; text-transform:uppercase;
+  padding:0.25rem 0.8rem; border-radius:2rem; margin-bottom:0.7rem;
+}
+.section-title {
+  font-family:'Bebas Neue',sans-serif;
+  font-size: clamp(2rem,6vw,3rem);
+  letter-spacing:0.05em; line-height:1.1; margin-bottom:0.5rem;
+}
+.section-desc { color:var(--muted); font-size:0.92rem; line-height:1.7; margin-bottom:2rem; max-width:660px; }
+
+/* ── CARDS ── */
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+.card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:0.9rem; padding:1.2rem;
+  border-top: 3px solid var(--cyan);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.3); }
+.card-icon { font-size:1.8rem; margin-bottom:0.6rem; }
+.card h3 { font-size:0.95rem; font-weight:800; margin-bottom:0.4rem; }
+.card p { font-size:0.83rem; color:var(--muted); line-height:1.6; }
+
+/* ── TABLE ── */
+.tbl { width:100%; border-collapse:collapse; font-size:0.85rem; margin-bottom:1.5rem; overflow-x:auto; display:block; }
+.tbl th { background:rgba(6,182,212,0.12); color:var(--cyan); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.7rem 0.9rem; text-align:left; border-bottom:1px solid rgba(6,182,212,0.25); white-space:nowrap; }
+.tbl td { padding:0.65rem 0.9rem; border-bottom:1px solid var(--border); color:var(--muted); vertical-align:top; }
+.tbl tr:hover td { background:rgba(255,255,255,0.03); color:var(--text); }
+.badge { display:inline-block; font-size:0.68rem; font-weight:700; padding:0.15rem 0.5rem; border-radius:0.3rem; }
+.b-cyan { background:rgba(6,182,212,0.15); color:var(--cyan); }
+.b-orange { background:rgba(249,115,22,0.15); color:var(--orange); }
+.b-green { background:rgba(34,197,94,0.15); color:var(--green); }
+.b-red { background:rgba(239,68,68,0.15); color:var(--red); }
+.b-yellow { background:rgba(251,191,36,0.15); color:var(--yellow); }
+
+/* ── QCM ── */
+.qcm { background:var(--bg2); border:1px solid var(--border); border-radius:0.9rem; padding:1.2rem; margin-bottom:1rem; }
+.qcm-q { font-weight:700; font-size:0.95rem; margin-bottom:0.9rem; line-height:1.5; }
+.qcm-q em { font-family:monospace; font-size:0.78rem; color:var(--cyan); font-style:normal; margin-right:0.4rem; }
+.choices { display:flex; flex-direction:column; gap:0.45rem; }
+.choice {
+  display:flex; align-items:flex-start; gap:0.7rem;
+  background:rgba(255,255,255,0.03); border:1.5px solid var(--border);
+  border-radius:0.6rem; padding:0.65rem 0.9rem;
+  cursor:pointer; font-size:0.88rem; color:var(--muted);
+  transition:all 0.18s; text-align:left; width:100%;
+}
+.choice:hover { border-color:var(--cyan); color:var(--text); background:rgba(6,182,212,0.06); }
+.choice.ok { border-color:var(--green); background:rgba(34,197,94,0.1); color:var(--green); pointer-events:none; }
+.choice.ko { border-color:var(--red); background:rgba(239,68,68,0.08); color:#fca5a5; pointer-events:none; }
+.choice.disabled { pointer-events:none; opacity:0.5; }
+.choice-letter {
+  min-width:26px; height:26px; border-radius:50%;
+  background:rgba(255,255,255,0.07);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.72rem; font-weight:800; flex-shrink:0; margin-top:1px;
+}
+.feedback {
+  margin-top:0.7rem; padding:0.7rem 0.9rem;
+  border-radius:0.55rem; font-size:0.85rem; line-height:1.5; display:none;
+}
+.feedback.show { display:block; }
+.feedback.ok { background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.25); color:#bbf7d0; }
+.feedback.ko { background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25); color:#fca5a5; }
+
+/* ── INFO BOX ── */
+.infobox {
+  display:flex; gap:0.8rem; align-items:flex-start;
+  padding:0.9rem 1.1rem; border-radius:0.75rem;
+  font-size:0.88rem; line-height:1.6; margin-bottom:1.4rem;
+}
+.infobox.tip { background:rgba(251,191,36,0.08); border:1px solid rgba(251,191,36,0.2); color:#fde68a; }
+.infobox.info { background:rgba(6,182,212,0.08); border:1px solid rgba(6,182,212,0.2); color:#a5f3fc; }
+.infobox.success { background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.2); color:#bbf7d0; }
+.infobox-icon { font-size:1.1rem; flex-shrink:0; margin-top:1px; }
+
+/* ── SONCASE ── */
+.soncase-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0.75rem; margin-bottom:1.5rem; }
+.sc-item { padding:0.9rem; border-radius:0.75rem; border:1px solid; }
+.sc-letter { font-family:'Bebas Neue',sans-serif; font-size:2rem; line-height:1; display:block; }
+.sc-title { font-weight:800; font-size:0.85rem; margin-bottom:0.3rem; }
+.sc-desc { font-size:0.78rem; color:var(--muted); line-height:1.5; }
+
+/* ── FICHE PRODUIT ── */
+.tabs { display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:1.2rem; }
+.tab-btn {
+  font-size:0.82rem; font-weight:700; padding:0.45rem 1rem;
+  border-radius:0.5rem; border:1.5px solid var(--border);
+  background:transparent; color:var(--muted); cursor:pointer; transition:all 0.18s;
+}
+.tab-btn:hover, .tab-btn.active { border-color:var(--orange); color:var(--text); background:rgba(249,115,22,0.1); }
+.tab-pane { display:none; }
+.tab-pane.active { display:block; animation:fadeUp 0.3s ease; }
+.fiche { background:var(--bg2); border:1px solid var(--border); border-radius:0.9rem; padding:1.3rem; }
+.fiche-head { display:flex; align-items:center; gap:1rem; padding-bottom:1rem; border-bottom:1px solid var(--border); margin-bottom:1rem; }
+.fiche-icon { font-size:2.5rem; }
+.fiche-name { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:0.05em; }
+.fiche-sub { font-size:0.78rem; color:var(--muted); }
+.spec-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0.6rem; margin-bottom:1rem; }
+.spec { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:0.55rem; padding:0.65rem 0.8rem; }
+.spec-label { font-size:0.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.2rem; }
+.spec-val { font-size:0.9rem; font-weight:700; }
+.cap-table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+.cap-table th { background:rgba(249,115,22,0.1); color:var(--orange); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; padding:0.6rem 0.8rem; text-align:left; }
+.cap-table td { padding:0.6rem 0.8rem; border-bottom:1px solid var(--border); color:var(--muted); vertical-align:top; }
+
+/* ── ÉTAPES DE VENTE (details/summary) ── */
+.etape {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:0.9rem; overflow:hidden; margin-bottom:1.2rem;
+}
+.etape-head {
+  display:flex; align-items:center; gap:0.9rem;
+  padding:0.9rem 1.2rem;
+  background:rgba(249,115,22,0.05);
+  border-bottom:1px solid var(--border);
+}
+.etape-num {
+  font-family:'Bebas Neue',sans-serif; font-size:2.2rem;
+  color:var(--orange); line-height:1; min-width:42px;
+}
+.etape-title { font-weight:800; font-size:0.95rem; color:var(--text); }
+.etape-sub { font-size:0.72rem; color:var(--muted); margin-top:0.1rem; }
+.etape-situation {
+  padding:0.9rem 1.2rem;
+  font-size:0.88rem; color:#a5f3fc; line-height:1.65;
+  background:rgba(6,182,212,0.04); border-bottom:1px solid var(--border);
+  font-style:italic;
+}
+.etape-question {
+  padding:0.75rem 1.2rem;
+  font-size:0.82rem; font-weight:700; color:var(--orange);
+  letter-spacing:0.03em;
+}
+.etape-details { border-top:1px solid var(--border); }
+.etape-details summary {
+  padding:0.8rem 1.2rem; cursor:pointer;
+  font-size:0.82rem; font-weight:700; color:var(--cyan);
+  display:flex; align-items:center; gap:0.5rem;
+  list-style:none; user-select:none;
+  transition:background 0.18s;
+}
+.etape-details summary::-webkit-details-marker { display:none; }
+.etape-details summary::before { content:'▶'; font-size:0.6rem; transition:transform 0.2s; }
+.etape-details[open] summary::before { transform:rotate(90deg); }
+.etape-details summary:hover { background:rgba(6,182,212,0.06); }
+.etape-body { padding:1rem 1.2rem 1.2rem; background:rgba(34,197,94,0.03); border-top:1px solid var(--border); }
+.opt { padding:0.6rem 0.9rem; border-radius:0.55rem; font-size:0.85rem; line-height:1.5; margin-bottom:0.4rem; border:1px solid; }
+.opt-bad { background:rgba(239,68,68,0.07); border-color:rgba(239,68,68,0.2); color:#fca5a5; }
+.opt-mid { background:rgba(251,191,36,0.07); border-color:rgba(251,191,36,0.2); color:#fde68a; }
+.opt-good { background:rgba(34,197,94,0.08); border-color:rgba(34,197,94,0.3); color:#86efac; font-weight:700; margin-bottom:0.8rem; }
+.etape-body p { font-size:0.86rem; color:#bbf7d0; line-height:1.7; margin-bottom:0.6rem; }
+.tip-box {
+  background:rgba(251,191,36,0.07); border:1px solid rgba(251,191,36,0.2);
+  border-radius:0.5rem; padding:0.6rem 0.8rem;
+  font-size:0.81rem; color:#fde68a; margin-top:0.5rem; line-height:1.6;
+}
+
+/* ── DEVIS ── */
+.devis-wrap { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-bottom:1.5rem; }
+@media(max-width:620px){ .devis-wrap{ grid-template-columns:1fr; } }
+.devis-panel { background:var(--bg2); border:1px solid var(--border); border-radius:0.9rem; padding:1.1rem; }
+.devis-panel h3 { font-weight:800; font-size:0.95rem; margin-bottom:0.9rem; color:var(--cyan); }
+.devis-section-label { font-size:0.65rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; margin:0.8rem 0 0.4rem; }
+.devis-row { display:flex; align-items:center; gap:0.6rem; padding:0.5rem 0; border-bottom:1px solid var(--border); font-size:0.85rem; }
+.devis-row label { flex:1; cursor:pointer; color:var(--muted); }
+.devis-row input[type=checkbox] { width:16px; height:16px; accent-color:var(--cyan); cursor:pointer; flex-shrink:0; }
+.devis-row .price { font-size:0.8rem; color:var(--yellow); white-space:nowrap; font-weight:700; }
+.devis-total { display:flex; justify-content:space-between; align-items:center; margin-top:0.9rem; padding:0.8rem; background:rgba(251,191,36,0.07); border:1px solid rgba(251,191,36,0.2); border-radius:0.6rem; }
+.devis-total strong { font-size:1.1rem; color:var(--yellow); }
+.preview-line { display:flex; justify-content:space-between; font-size:0.83rem; padding:0.4rem 0; border-bottom:1px solid var(--border); color:var(--muted); }
+.preview-total { display:flex; justify-content:space-between; font-size:0.95rem; font-weight:800; color:var(--yellow); padding-top:0.7rem; margin-top:0.4rem; border-top:2px solid var(--yellow); }
+
+/* ── CHECKLIST ── */
+.phase-label { font-family:'Bebas Neue',sans-serif; font-size:1.05rem; letter-spacing:0.08em; color:var(--cyan); margin:1.2rem 0 0.4rem; }
+.check-row {
+  display:flex; align-items:center; gap:0.8rem;
+  padding:0.65rem 0; border-bottom:1px solid var(--border);
+  cursor:pointer; font-size:0.9rem; color:var(--muted); transition:color 0.18s;
+}
+.check-row:hover { color:var(--text); }
+.check-box {
+  width:22px; height:22px; border-radius:0.35rem;
+  border:2px solid var(--border); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.75rem; transition:all 0.18s;
+}
+.check-row.done .check-box { background:var(--green); border-color:var(--green); }
+.check-row.done { color:var(--muted); text-decoration:line-through; opacity:0.6; }
+.progress-bar { height:6px; background:var(--border); border-radius:3px; margin-bottom:1.5rem; overflow:hidden; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--cyan),var(--green)); border-radius:3px; transition:width 0.3s; }
+
+/* ── SCENARIO ── */
+.scenario { background:var(--bg2); border:1px solid var(--border); border-radius:0.9rem; overflow:hidden; margin-bottom:1.2rem; }
+.scenario-head { display:flex; align-items:center; gap:0.9rem; padding:1rem 1.2rem; border-bottom:1px solid var(--border); }
+.scenario-num { font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--cyan); line-height:1; min-width:38px; }
+.scenario-title { font-weight:800; font-size:0.95rem; }
+.scenario-mobile { font-size:0.72rem; color:var(--orange); font-weight:700; margin-top:0.1rem; }
+.scenario-body { padding:1rem 1.2rem; }
+.scenario-context { font-style:italic; color:var(--muted); font-size:0.87rem; line-height:1.65; margin-bottom:0.8rem; }
+.scenario-task { background:rgba(6,182,212,0.07); border-left:3px solid var(--cyan); padding:0.7rem 0.9rem; border-radius:0 0.5rem 0.5rem 0; font-size:0.86rem; color:#a5f3fc; line-height:1.6; }
+.scenario-details { border-top:1px solid var(--border); }
+.scenario-details summary {
+  padding:0.75rem 1.2rem; cursor:pointer;
+  font-size:0.8rem; font-weight:700; color:var(--green);
+  display:flex; align-items:center; gap:0.5rem;
+  list-style:none; user-select:none; transition:background 0.18s;
+}
+.scenario-details summary::-webkit-details-marker { display:none; }
+.scenario-details summary::before { content:'▶'; font-size:0.6rem; transition:transform 0.2s; }
+.scenario-details[open] summary::before { transform:rotate(90deg); }
+.scenario-details summary:hover { background:rgba(34,197,94,0.05); }
+.scenario-corrige { padding:1rem 1.2rem; border-top:1px solid var(--border); background:rgba(34,197,94,0.03); }
+.step-row { display:flex; gap:0.7rem; margin-bottom:0.7rem; align-items:flex-start; }
+.step-badge {
+  width:22px; height:22px; border-radius:50%; flex-shrink:0;
+  background:rgba(34,197,94,0.15); border:1px solid var(--green);
+  color:var(--green); font-size:0.68rem; font-weight:800;
+  display:flex; align-items:center; justify-content:center; margin-top:2px;
+}
+.step-text { font-size:0.85rem; color:#bbf7d0; line-height:1.65; }
+
+/* ── BTN ── */
+.btn {
+  display:inline-flex; align-items:center; gap:0.4rem;
+  padding:0.65rem 1.3rem; border-radius:0.6rem;
+  font-size:0.88rem; font-weight:700; cursor:pointer;
+  border:1.5px solid var(--cyan); background:rgba(6,182,212,0.1); color:var(--cyan);
+  transition:all 0.18s; font-family:'Nunito',sans-serif;
+}
+.btn:hover { background:rgba(6,182,212,0.2); transform:translateY(-1px); }
+.btn-orange { border-color:var(--orange); background:rgba(249,115,22,0.1); color:var(--orange); }
+.btn-orange:hover { background:rgba(249,115,22,0.2); }
+
+/* ── FOOTER ── */
+.footer { text-align:center; padding:2rem 1rem; font-size:0.78rem; color:var(--muted); border-top:1px solid var(--border); margin-top:2rem; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">CSVCPTH · CAP Vendeur-Conseil Habitat · Lycée François de Mahy</div>
+  <h1>LA <span>PLOMBERIE</span></h1>
+  <p>De la connaissance produit à la vente complète — maîtrise ton rayon et guide chaque client vers le projet parfait.</p>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="show('s1',this)">① Mémoriser</button>
+  <button class="nav-btn" onclick="show('s2',this)">② Comprendre</button>
+  <button class="nav-btn" onclick="show('s3',this)">③ Appliquer</button>
+  <button class="nav-btn" onclick="show('s4',this)">④ Analyser</button>
+  <button class="nav-btn" onclick="show('s5',this)">⑤ Évaluer</button>
+  <button class="nav-btn" onclick="show('s6',this)">⑥ Créer</button>
+</nav>
+
+<!-- ══════════════════════════════════════
+     SECTION 1 — MÉMORISER
+══════════════════════════════════════ -->
+<section class="section active" id="s1">
+
+  <span class="section-tag" style="background:rgba(168,85,247,0.12);color:#a855f7">Niveau 1 — Mémoriser</span>
+  <h2 class="section-title">Les Fondamentaux<br>de la Plomberie</h2>
+  <p class="section-desc">Avant de vendre, il faut connaître. Mémorise les matériaux, raccords, outils et risques clés du rayon plomberie.</p>
+
+  <!-- CARTE MENTALE -->
+  <h3 style="font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.06em;color:var(--cyan);margin-bottom:1rem">🗺️ Carte Mentale — La Plomberie</h3>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:0.9rem;padding:1rem;margin-bottom:1.5rem;overflow:auto">
+    <svg viewBox="0 0 800 520" style="width:100%;max-width:800px;display:block;margin:0 auto">
+      <!-- Branches -->
+      <line x1="400" y1="260" x2="400" y2="100" stroke="#1e40af" stroke-width="2"/>
+      <line x1="400" y1="260" x2="400" y2="420" stroke="#065f46" stroke-width="2"/>
+      <line x1="400" y1="260" x2="130" y2="180" stroke="#6d28d9" stroke-width="2"/>
+      <line x1="400" y1="260" x2="130" y2="340" stroke="#92400e" stroke-width="2"/>
+      <line x1="400" y1="260" x2="670" y2="180" stroke="#9f1239" stroke-width="2"/>
+      <line x1="400" y1="260" x2="670" y2="340" stroke="#7c2d12" stroke-width="2"/>
+      <!-- Sub-branches arrivées -->
+      <line x1="400" y1="100" x2="290" y2="48" stroke="#1e3a8a" stroke-width="1.2"/>
+      <line x1="400" y1="100" x2="400" y2="44" stroke="#1e3a8a" stroke-width="1.2"/>
+      <line x1="400" y1="100" x2="510" y2="48" stroke="#1e3a8a" stroke-width="1.2"/>
+      <!-- Centre -->
+      <ellipse cx="400" cy="260" rx="72" ry="34" fill="#0f172a" stroke="#06b6d4" stroke-width="2.2"/>
+      <text x="400" y="255" text-anchor="middle" fill="#06b6d4" font-family="'Bebas Neue'" font-size="17" letter-spacing="2">PLOMBERIE</text>
+      <text x="400" y="273" text-anchor="middle" fill="#64748b" font-family="Nunito" font-size="10" font-weight="700">Rayon Habitat</text>
+      <!-- Arrivées d'eau -->
+      <ellipse cx="400" cy="92" rx="64" ry="27" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="400" y="88" text-anchor="middle" fill="#93c5fd" font-family="'Bebas Neue'" font-size="12" letter-spacing="1.5">ARRIVÉES</text>
+      <text x="400" y="102" text-anchor="middle" fill="#93c5fd" font-family="'Bebas Neue'" font-size="12" letter-spacing="1.5">D'EAU</text>
+      <!-- Sub -->
+      <rect x="248" y="26" width="44" height="20" rx="6" fill="#1e3a8a" stroke="#3b82f6"/>
+      <text x="270" y="40" text-anchor="middle" fill="#93c5fd" font-family="Nunito" font-size="10" font-weight="700">Cuivre</text>
+      <rect x="377" y="22" width="44" height="20" rx="6" fill="#1e3a8a" stroke="#3b82f6"/>
+      <text x="399" y="36" text-anchor="middle" fill="#93c5fd" font-family="Nunito" font-size="10" font-weight="700">PER</text>
+      <rect x="490" y="26" width="58" height="20" rx="6" fill="#1e3a8a" stroke="#3b82f6"/>
+      <text x="519" y="40" text-anchor="middle" fill="#93c5fd" font-family="Nunito" font-size="10" font-weight="700">Multicouche</text>
+      <!-- Évacuations -->
+      <ellipse cx="400" cy="428" rx="64" ry="27" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+      <text x="400" y="424" text-anchor="middle" fill="#6ee7b7" font-family="'Bebas Neue'" font-size="12" letter-spacing="1.5">ÉVACUATIONS</text>
+      <text x="400" y="438" text-anchor="middle" fill="#6ee7b7" font-family="'Bebas Neue'" font-size="12" letter-spacing="1.5">PVC</text>
+      <!-- Assemblage -->
+      <ellipse cx="120" cy="180" rx="66" ry="26" fill="#3b0764" stroke="#a855f7" stroke-width="1.5"/>
+      <text x="120" y="176" text-anchor="middle" fill="#d8b4fe" font-family="'Bebas Neue'" font-size="12" letter-spacing="1">ASSEMBLAGE</text>
+      <text x="120" y="190" text-anchor="middle" fill="#d8b4fe" font-family="Nunito" font-size="9" font-weight="700">Visser·Clipser·Sertir·Souder</text>
+      <!-- Étanchéité -->
+      <ellipse cx="120" cy="340" rx="66" ry="26" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="120" y="336" text-anchor="middle" fill="#fcd34d" font-family="'Bebas Neue'" font-size="12" letter-spacing="1">ÉTANCHÉITÉ</text>
+      <text x="120" y="350" text-anchor="middle" fill="#fcd34d" font-family="Nunito" font-size="9" font-weight="700">Filasse · Joints · Téflon</text>
+      <!-- Outils -->
+      <ellipse cx="680" cy="180" rx="66" ry="26" fill="#500724" stroke="#f43f5e" stroke-width="1.5"/>
+      <text x="680" y="176" text-anchor="middle" fill="#fda4af" font-family="'Bebas Neue'" font-size="12" letter-spacing="1">OUTILS</text>
+      <text x="680" y="190" text-anchor="middle" fill="#fda4af" font-family="Nunito" font-size="9" font-weight="700">Coupe-tube · Pince · Chalumeau</text>
+      <!-- Risques -->
+      <ellipse cx="680" cy="340" rx="66" ry="26" fill="#431407" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="680" y="336" text-anchor="middle" fill="#fdba74" font-family="'Bebas Neue'" font-size="12" letter-spacing="1">RISQUES</text>
+      <text x="680" y="350" text-anchor="middle" fill="#fdba74" font-family="Nunito" font-size="9" font-weight="700">EPI · Chimique · Bio · Électrique</text>
+    </svg>
+  </div>
+
+  <!-- TABLEAU MATÉRIAUX -->
+  <h3 style="font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.06em;color:var(--cyan);margin-bottom:0.8rem">📊 Comparatif des 3 Matériaux</h3>
+  <table class="tbl">
+    <thead><tr><th>Critère</th><th>🔶 Cuivre</th><th>🔵 PER</th><th>⚪ Multicouche</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Poids</strong></td><td><span class="badge b-orange">+</span></td><td><span class="badge b-green">++</span></td><td><span class="badge b-green">++</span></td></tr>
+      <tr><td><strong>Facilité de pose</strong></td><td><span class="badge b-red">faible</span></td><td><span class="badge b-green">++</span></td><td><span class="badge b-green">++</span></td></tr>
+      <tr><td><strong>Rigidité</strong></td><td><span class="badge b-green">++</span></td><td><span class="badge b-red">faible</span></td><td><span class="badge b-green">++</span></td></tr>
+      <tr><td><strong>Stabilité à la dilatation</strong></td><td><span class="badge b-green">++</span></td><td><span class="badge b-red">faible</span></td><td><span class="badge b-green">++</span></td></tr>
+      <tr><td><strong>Risque d'entartrage</strong></td><td><span class="badge b-red">risqué</span></td><td><span class="badge b-green">++</span></td><td><span class="badge b-green">++</span></td></tr>
+      <tr><td><strong>Barrière antioxygène</strong></td><td><span class="badge b-red">non</span></td><td><span class="badge b-red">non</span></td><td><span class="badge b-green">✓ oui</span></td></tr>
+      <tr><td><strong>Isolation acoustique</strong></td><td><span class="badge b-red">faible</span></td><td><span class="badge b-green">++</span></td><td><span class="badge b-green">++</span></td></tr>
+      <tr><td><strong>Coût global</strong></td><td><span class="badge b-red">élevé</span></td><td><span class="badge b-orange">moyen</span></td><td><span class="badge b-orange">moyen</span></td></tr>
+      <tr><td><strong>Soudure possible</strong></td><td><span class="badge b-green">✓ oui</span></td><td><span class="badge b-red">✗ non</span></td><td><span class="badge b-red">✗ non</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- TABLEAU RACCORDS -->
+  <h3 style="font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.06em;color:var(--cyan);margin-bottom:0.8rem">🔩 Techniques d'Assemblage</h3>
+  <table class="tbl">
+    <thead><tr><th>Technique</th><th>Avantages</th><th>Inconvénients</th></tr></thead>
+    <tbody>
+      <tr><td><strong>À VISSER</strong></td><td>Simple · Démontable</td><td>Assez cher</td></tr>
+      <tr><td><strong>À CLIPSER</strong></td><td>Très simple · Sans outils · Démontable</td><td>Cher · Fragile · Moins fiable</td></tr>
+      <tr><td><strong>À SERTIR</strong></td><td>Prix abordable · Fiable</td><td>Non démontable · Pince spéciale</td></tr>
+      <tr><td><strong>À SOUDER</strong> <span class="badge b-orange" style="font-size:0.6rem">Cuivre uniquement</span></td><td>Bon marché · Fiable · Durable</td><td>Non démontable · Chalumeau · Savoir-faire</td></tr>
+    </tbody>
+  </table>
+
+  <!-- QCM -->
+  <h3 style="font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.06em;color:#a855f7;margin-bottom:0.8rem">✏️ Quiz — Mémoriser</h3>
+
+  <div class="qcm">
+    <p class="qcm-q"><em>Q1</em> Quel matériau offre la meilleure barrière antioxygène ?</p>
+    <div class="choices">
+      <button class="choice" onclick="qcm(this,'ko','f1','Le cuivre n\'a pas de barrière antioxygène.')"><span class="choice-letter">A</span>Le cuivre</button>
+      <button class="choice" onclick="qcm(this,'ko','f1','Le PER n\'a pas de barrière antioxygène non plus.')"><span class="choice-letter">B</span>Le PER</button>
+      <button class="choice" onclick="qcm(this,'ok','f1','✅ Exact ! Le multicouche possède une couche aluminium qui fait barrière à l\'oxygène.')"><span class="choice-letter">C</span>Le multicouche</button>
+    </div>
+    <div class="feedback" id="f1"></div>
+  </div>
+
+  <div class="qcm">
+    <p class="qcm-q"><em>Q2</em> Quel diamètre PVC est recommandé pour une douche ?</p>
+    <div class="choices">
+      <button class="choice" onclick="qcm(this,'ko','f2','Ø 32 mm c\'est pour le lavabo ou lave-linge.')"><span class="choice-letter">A</span>Ø 32 mm</button>
+      <button class="choice" onclick="qcm(this,'ok','f2','✅ Exact ! Douche et baignoire = Ø 40 mm en PVC.')"><span class="choice-letter">B</span>Ø 40 mm</button>
+      <button class="choice" onclick="qcm(this,'ko','f2','Ø 100 mm c\'est réservé aux WC.')"><span class="choice-letter">C</span>Ø 100 mm</button>
+    </div>
+    <div class="feedback" id="f2"></div>
+  </div>
+
+  <div class="qcm">
+    <p class="qcm-q"><em>Q3</em> La soudure est-elle possible sur du PER ?</p>
+    <div class="choices">
+      <button class="choice" onclick="qcm(this,'ok','f3','✅ Exact ! Le PER ne supporte pas la soudure. Seul le cuivre peut être soudé.')"><span class="choice-letter">A</span>Non, c'est impossible</button>
+      <button class="choice" onclick="qcm(this,'ko','f3','Non ! La soudure est impossible sur le PER.')"><span class="choice-letter">B</span>Oui, avec un chalumeau</button>
+    </div>
+    <div class="feedback" id="f3"></div>
+  </div>
+
+  <div class="qcm">
+    <p class="qcm-q"><em>Q4</em> Quel est le risque spécifique au métier de plombier ?</p>
+    <div class="choices">
+      <button class="choice" onclick="qcm(this,'ko','f4','Pas spécifique à la plomberie.')"><span class="choice-letter">A</span>Risque d'incendie</button>
+      <button class="choice" onclick="qcm(this,'ok','f4','✅ Exact ! Les plombiers interviennent dans des réseaux pouvant contenir bactéries, légionelles, amiante, plomb...')"><span class="choice-letter">B</span>Bactéries et virus dans les réseaux sanitaires</button>
+      <button class="choice" onclick="qcm(this,'ko','f4','Non, ce risque concerne d\'autres corps de métier.')"><span class="choice-letter">C</span>Risque de noyade</button>
+    </div>
+    <div class="feedback" id="f4"></div>
+  </div>
+
+  <br>
+  <button class="btn" onclick="show('s2',document.querySelectorAll('.nav-btn')[1])">Niveau suivant : Comprendre →</button>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 2 — COMPRENDRE
+══════════════════════════════════════ -->
+<section class="section" id="s2">
+  <span class="section-tag" style="background:rgba(6,182,212,0.12);color:var(--cyan)">Niveau 2 — Comprendre</span>
+  <h2 class="section-title">Comprendre<br>les Besoins Client</h2>
+  <p class="section-desc">Comprendre, c'est savoir expliquer et relier les caractéristiques techniques aux situations réelles. Découvre les mobiles d'achat SONCASE appliqués à la plomberie.</p>
+
+  <div class="infobox info">
+    <span class="infobox-icon">🎯</span>
+    <div><strong>SONCASE</strong> — La clé du conseil client. Chaque client a un mobile d'achat dominant. L'identifier permet d'orienter l'argumentaire sur ce qui compte vraiment pour lui.</div>
+  </div>
+
+  <h3 style="font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.06em;color:var(--cyan);margin-bottom:1rem">🧠 Les 7 Mobiles SONCASE en Plomberie</h3>
+  <div class="soncase-grid">
+    <div class="sc-item" style="background:rgba(239,68,68,0.07);border-color:rgba(239,68,68,0.2)">
+      <span class="sc-letter" style="color:#ef4444">S</span>
+      <div class="sc-title" style="color:#fca5a5">Sécurité</div>
+      <div class="sc-desc">Détecteurs de fuite, systèmes d'arrêt automatique, tuyaux certifiés NF</div>
+    </div>
+    <div class="sc-item" style="background:rgba(249,115,22,0.07);border-color:rgba(249,115,22,0.2)">
+      <span class="sc-letter" style="color:#f97316">O</span>
+      <div class="sc-title" style="color:#fdba74">Orgueil</div>
+      <div class="sc-desc">Mitigeurs haut de gamme, robinets design, finitions inox, marques premium</div>
+    </div>
+    <div class="sc-item" style="background:rgba(34,197,94,0.07);border-color:rgba(34,197,94,0.2)">
+      <span class="sc-letter" style="color:#22c55e">N</span>
+      <div class="sc-title" style="color:#86efac">Nouveauté</div>
+      <div class="sc-desc">Robinets infrarouges, douches connectées, commande vocale</div>
+    </div>
+    <div class="sc-item" style="background:rgba(6,182,212,0.07);border-color:rgba(6,182,212,0.2)">
+      <span class="sc-letter" style="color:#06b6d4">C</span>
+      <div class="sc-title" style="color:#a5f3fc">Confort</div>
+      <div class="sc-desc">Chauffe-eau à régulation, tuyaux insonorisés, eau à température constante</div>
+    </div>
+    <div class="sc-item" style="background:rgba(251,191,36,0.07);border-color:rgba(251,191,36,0.2)">
+      <span class="sc-letter" style="color:#fbbf24">A</span>
+      <div class="sc-title" style="color:#fde68a">Argent</div>
+      <div class="sc-desc">Réducteurs de débit, équipements éco, calcul retour sur investissement</div>
+    </div>
+    <div class="sc-item" style="background:rgba(168,85,247,0.07);border-color:rgba(168,85,247,0.2)">
+      <span class="sc-letter" style="color:#a855f7">S</span>
+      <div class="sc-title" style="color:#d8b4fe">Sympathie</div>
+      <div class="sc-desc">Toilettes à faible conso, adoucisseur, écoute et relation humaine</div>
+    </div>
+    <div class="sc-item" style="background:rgba(20,184,166,0.07);border-color:rgba(20,184,166,0.2)">
+      <span class="sc-letter" style="color:#14b8a6">E</span>
+      <div class="sc-title" style="color:#99f6e4">Environnement</div>
+      <div class="sc-desc">Aérateurs, matériaux durables (cuivre, inox), réduction consommation eau</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.06em;color:var(--cyan);margin-bottom:0.8rem">✏️ Quiz — Identifie le mobile SONCASE</h3>
+
+  <div class="qcm">
+    <p class="qcm-q"><em>Q1</em> Un client dit : « J'ai des enfants en bas âge, j'ai peur des fuites d'eau… » Quel est son mobile dominant ?</p>
+    <div class="choices">
+      <button class="choice" onclick="qcm(this,'ok','sf1','✅ Exact ! La peur des fuites = mobile Sécurité. Proposez un détecteur de fuite avec coupure automatique.')"><span class="choice-letter">A</span>Sécurité</button>
+      <button class="choice" onclick="qcm(this,'ko','sf1','Non — il ne parle pas d\'économies, mais de risques pour ses enfants.')"><span class="choice-letter">B</span>Argent</button>
+      <button class="choice" onclick="qcm(this,'ko','sf1','Non — il n\'exprime pas de désir de nouveauté.')"><span class="choice-letter">C</span>Nouveauté</button>
+    </div>
+    <div class="feedback" id="sf1"></div>
+  </div>
+
+  <div class="qcm">
+    <p class="qcm-q"><em>Q2</em> « Ma facture d'eau est bien trop élevée. » Quel mobile ?</p>
+    <div class="choices">
+      <button class="choice" onclick="qcm(this,'ko','sf2','Non — il ne parle pas de confort, mais de coût.')"><span class="choice-letter">A</span>Confort</button>
+      <button class="choice" onclick="qcm(this,'ok','sf2','✅ Exact ! Facture élevée = mobile Argent. Proposez des réducteurs de débit, aérateurs, équipements hydro-économes.')"><span class="choice-letter">B</span>Argent</button>
+      <button class="choice" onclick="qcm(this,'ko','sf2','Non — l\'environnement c\'est l\'impact écologique, pas le coût financier.')"><span class="choice-letter">C</span>Environnement</button>
+    </div>
+    <div class="feedback" id="sf2"></div>
+  </div>
+
+  <div class="qcm">
+    <p class="qcm-q"><em>Q3</em> « J'ai vu des robinets à détection infrarouge, ça m'intéresse ! » Quel mobile ?</p>
+    <div class="choices">
+      <button class="choice" onclick="qcm(this,'ko','sf3','Non — il ne cherche pas à faire des économies.')"><span class="choice-letter">A</span>Argent</button>
+      <button class="choice" onclick="qcm(this,'ko','sf3','Non — il exprime un attrait pour la technologie, pas pour une marque de prestige.')"><span class="choice-letter">B</span>Orgueil</button>
+      <button class="choice" onclick="qcm(this,'ok','sf3','✅ Exact ! L\'attrait pour les technologies récentes = mobile Nouveauté.')"><span class="choice-letter">C</span>Nouveauté</button>
+    </div>
+    <div class="feedback" id="sf3"></div>
+  </div>
+
+  <br>
+  <button class="btn" onclick="show('s3',document.querySelectorAll('.nav-btn')[2])">Niveau suivant : Appliquer →</button>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 3 — APPLIQUER
+══════════════════════════════════════ -->
+<section class="section" id="s3">
+  <span class="section-tag" style="background:rgba(34,197,94,0.12);color:var(--green)">Niveau 3 — Appliquer</span>
+  <h2 class="section-title">Fiches Produits<br>& Argumentaire CAP</h2>
+  <p class="section-desc">Appliquer, c'est mobiliser ses connaissances dans un contexte concret. Utilise les fiches produits pour construire un argumentaire adapté avec la méthode CAP.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="tab('t1',this)">🔶 Cuivre</button>
+    <button class="tab-btn" onclick="tab('t2',this)">🔵 PER</button>
+    <button class="tab-btn" onclick="tab('t3',this)">⚪ Multicouche</button>
+    <button class="tab-btn" onclick="tab('t4',this)">🚿 Receveur</button>
+    <button class="tab-btn" onclick="tab('t5',this)">💧 Siphon</button>
+  </div>
+
+  <div class="tab-pane active" id="t1">
+    <div class="fiche">
+      <div class="fiche-head"><span class="fiche-icon">🔶</span><div><div class="fiche-name">Tube Cuivre</div><div class="fiche-sub">Arrivée d'eau — Alimentation</div></div></div>
+      <div class="spec-grid">
+        <div class="spec"><div class="spec-label">Matière</div><div class="spec-val">Cuivre pur</div></div>
+        <div class="spec"><div class="spec-label">Diamètres int.</div><div class="spec-val">Ø 10, 12, 16, 20 mm</div></div>
+        <div class="spec"><div class="spec-label">Prix moyen</div><div class="spec-val">8 à 15 €/m</div></div>
+        <div class="spec"><div class="spec-label">Durée de vie</div><div class="spec-val">50+ ans</div></div>
+        <div class="spec"><div class="spec-label">Assemblage</div><div class="spec-val">Visser · Sertir · Souder</div></div>
+        <div class="spec"><div class="spec-label">Usage</div><div class="spec-val">Eau chaude &amp; froide</div></div>
+      </div>
+      <table class="cap-table"><thead><tr><th>Caractéristique (C)</th><th>Avantage (A)</th><th>Preuve / Mobile (P)</th></tr></thead>
+      <tbody>
+        <tr><td>Matière noble et pure</td><td>Résistant à la corrosion</td><td><span class="badge b-cyan">Sécurité · Durabilité</span></td></tr>
+        <tr><td>Rigide et stable</td><td>Aucune déformation dans le temps</td><td><span class="badge b-orange">Orgueil</span></td></tr>
+        <tr><td>Soudable au chalumeau</td><td>Raccords discrets et durables</td><td><span class="badge b-green">Argent long terme</span></td></tr>
+        <tr><td>100% recyclable</td><td>Matériau éco-responsable</td><td><span class="badge b-cyan">Environnement</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="t2">
+    <div class="fiche">
+      <div class="fiche-head"><span class="fiche-icon">🔵</span><div><div class="fiche-name">Tube PER</div><div class="fiche-sub">Polyéthylène Réticulé Haute Densité</div></div></div>
+      <div class="spec-grid">
+        <div class="spec"><div class="spec-label">Matière</div><div class="spec-val">PEX Polyéthylène</div></div>
+        <div class="spec"><div class="spec-label">Diamètres</div><div class="spec-val">Ø 9/12, 13/16, 17/20 mm</div></div>
+        <div class="spec"><div class="spec-label">Prix moyen</div><div class="spec-val">3 à 6 €/m</div></div>
+        <div class="spec"><div class="spec-label">Couleur</div><div class="spec-val">Rouge (chaud) · Bleu (froid)</div></div>
+        <div class="spec"><div class="spec-label">Assemblage</div><div class="spec-val">Visser · Clipser · Sertir</div></div>
+        <div class="spec"><div class="spec-label">Flexibilité</div><div class="spec-val">Très souple</div></div>
+      </div>
+      <table class="cap-table"><thead><tr><th>Caractéristique (C)</th><th>Avantage (A)</th><th>Preuve / Mobile (P)</th></tr></thead>
+      <tbody>
+        <tr><td>Très souple</td><td>Facile à poser même dans les coins difficiles</td><td><span class="badge b-green">Confort · Argent pose</span></td></tr>
+        <tr><td>Anti-entartrage</td><td>Aucune accumulation de calcaire</td><td><span class="badge b-cyan">Durabilité</span></td></tr>
+        <tr><td>Isolation acoustique ++</td><td>Aucun bruit de circulation d'eau</td><td><span class="badge b-orange">Confort</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="t3">
+    <div class="fiche">
+      <div class="fiche-head"><span class="fiche-icon">⚪</span><div><div class="fiche-name">Tube Multicouche</div><div class="fiche-sub">PEX + Aluminium + PEX (5 couches)</div></div></div>
+      <div class="spec-grid">
+        <div class="spec"><div class="spec-label">Structure</div><div class="spec-val">5 couches</div></div>
+        <div class="spec"><div class="spec-label">Diamètres</div><div class="spec-val">Ø 16, 20 mm</div></div>
+        <div class="spec"><div class="spec-label">Prix moyen</div><div class="spec-val">5 à 9 €/m</div></div>
+        <div class="spec"><div class="spec-label">Barrière</div><div class="spec-val">Antioxygène ✓</div></div>
+        <div class="spec"><div class="spec-label">Assemblage</div><div class="spec-val">Visser · Clipser · Sertir</div></div>
+        <div class="spec"><div class="spec-label">Dilatation</div><div class="spec-val">Très stable</div></div>
+      </div>
+      <div class="infobox success" style="margin-top:0.8rem">
+        <span class="infobox-icon">🏆</span>
+        <div><strong>Produit premium :</strong> Le multicouche combine les avantages du cuivre (rigidité) et du PER (légèreté, facilité de pose). Recommandé pour les rénovations complètes.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="t4">
+    <div class="fiche">
+      <div class="fiche-head"><span class="fiche-icon">🚿</span><div><div class="fiche-name">Receveur de Douche</div><div class="fiche-sub">Installation — Rayon Plomberie</div></div></div>
+      <div class="spec-grid">
+        <div class="spec"><div class="spec-label">Matière</div><div class="spec-val">Acrylique / Résine</div></div>
+        <div class="spec"><div class="spec-label">Formes</div><div class="spec-val">Carré · Rect · Angle</div></div>
+        <div class="spec"><div class="spec-label">Prix moyen</div><div class="spec-val">80 à 400 €</div></div>
+        <div class="spec"><div class="spec-label">Évacuation</div><div class="spec-val">Ø 40 mm PVC requis</div></div>
+        <div class="spec"><div class="spec-label">Support</div><div class="spec-val">Béton cellulaire</div></div>
+        <div class="spec"><div class="spec-label">Étanchéité</div><div class="spec-val">Mastic silicone</div></div>
+      </div>
+      <div style="margin-top:0.8rem">
+        <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--orange);margin-bottom:0.6rem">Ventes complémentaires indispensables</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0.5rem">
+          <div style="background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.15);border-radius:0.5rem;padding:0.6rem;font-size:0.82rem">🔧 Siphon receveur</div>
+          <div style="background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.15);border-radius:0.5rem;padding:0.6rem;font-size:0.82rem">🧱 Base béton cellulaire</div>
+          <div style="background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.15);border-radius:0.5rem;padding:0.6rem;font-size:0.82rem">🩹 Mastic silicone</div>
+          <div style="background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.15);border-radius:0.5rem;padding:0.6rem;font-size:0.82rem">🔵 Tube PVC Ø40</div>
+          <div style="background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.15);border-radius:0.5rem;padding:0.6rem;font-size:0.82rem">🪛 Visserie siphon</div>
+          <div style="background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.15);border-radius:0.5rem;padding:0.6rem;font-size:0.82rem">🦺 EPI : gants, lunettes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="t5">
+    <div class="fiche">
+      <div class="fiche-head"><span class="fiche-icon">💧</span><div><div class="fiche-name">Siphon de Sol / Receveur</div><div class="fiche-sub">Évacuation — Accessoire clé</div></div></div>
+      <div class="spec-grid">
+        <div class="spec"><div class="spec-label">Connexion</div><div class="spec-val">Ø 40 mm</div></div>
+        <div class="spec"><div class="spec-label">Matière</div><div class="spec-val">PVC / ABS</div></div>
+        <div class="spec"><div class="spec-label">Pente requise</div><div class="spec-val">1 à 3 cm/m</div></div>
+        <div class="spec"><div class="spec-label">Prix</div><div class="spec-val">5 à 30 €</div></div>
+      </div>
+      <div class="infobox info" style="margin-top:0.8rem">
+        <span class="infobox-icon">💡</span>
+        <div>Le siphon crée un <strong>joint hydraulique</strong> qui empêche les odeurs de remonter. Ne jamais oublier la pente minimale de <strong>1 cm/m</strong> pour garantir l'écoulement.</div>
+      </div>
+    </div>
+  </div>
+
+  <br>
+  <button class="btn" onclick="show('s4',document.querySelectorAll('.nav-btn')[3])">Niveau suivant : Analyser →</button>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 4 — ANALYSER
+══════════════════════════════════════ -->
+<section class="section" id="s4">
+  <span class="section-tag" style="background:rgba(251,191,36,0.12);color:var(--yellow)">Niveau 4 — Analyser</span>
+  <h2 class="section-title">Construire<br>le Devis Complet</h2>
+  <p class="section-desc">Analyser, c'est décomposer une situation pour en comprendre toutes les dimensions. Coche tous les articles nécessaires pour un devis complet — ne rien oublier !</p>
+
+  <div class="infobox tip">
+    <span class="infobox-icon">🎯</span>
+    <div><strong>Tour de projet :</strong> Un bon vendeur-conseil ne vend pas un produit isolé. Il accompagne le client dans toute la réalisation de son projet. Produit principal + accessoires + consommables + EPI + services.</div>
+  </div>
+
+  <div class="devis-wrap">
+    <div class="devis-panel">
+      <h3>🛒 Articles disponibles</h3>
+      <div class="devis-section-label" style="color:var(--cyan)">Produit principal</div>
+      <div class="devis-row"><input type="checkbox" id="d1" onchange="updateDevis()"><label for="d1">Receveur douche 90×90 résine</label><span class="price">189,90 €</span></div>
+      <div class="devis-section-label" style="color:var(--orange)">Évacuation</div>
+      <div class="devis-row"><input type="checkbox" id="d2" onchange="updateDevis()"><label for="d2">Siphon receveur Ø40</label><span class="price">18,50 €</span></div>
+      <div class="devis-row"><input type="checkbox" id="d3" onchange="updateDevis()"><label for="d3">Tube PVC Ø40 (2m)</label><span class="price">12,90 €</span></div>
+      <div class="devis-row"><input type="checkbox" id="d4" onchange="updateDevis()"><label for="d4">Coude PVC 45° Ø40</label><span class="price">3,20 €</span></div>
+      <div class="devis-section-label" style="color:var(--green)">Support & étanchéité</div>
+      <div class="devis-row"><input type="checkbox" id="d5" onchange="updateDevis()"><label for="d5">Base béton cellulaire</label><span class="price">29,90 €</span></div>
+      <div class="devis-row"><input type="checkbox" id="d6" onchange="updateDevis()"><label for="d6">Mastic silicone sanitaire</label><span class="price">8,90 €</span></div>
+      <div class="devis-section-label" style="color:var(--yellow)">EPI & consommables</div>
+      <div class="devis-row"><input type="checkbox" id="d7" onchange="updateDevis()"><label for="d7">Gants de travail</label><span class="price">4,50 €</span></div>
+      <div class="devis-row"><input type="checkbox" id="d8" onchange="updateDevis()"><label for="d8">Lunettes de protection</label><span class="price">5,90 €</span></div>
+      <div class="devis-row"><input type="checkbox" id="d9" onchange="updateDevis()"><label for="d9">Colle PVC (125 ml)</label><span class="price">7,20 €</span></div>
+      <div class="devis-section-label" style="color:var(--muted)">Ventes supplémentaires</div>
+      <div class="devis-row"><input type="checkbox" id="d10" onchange="updateDevis()"><label for="d10">Pare-douche 90×90</label><span class="price">149,00 €</span></div>
+      <div class="devis-row"><input type="checkbox" id="d11" onchange="updateDevis()"><label for="d11">Mitigeur thermostatique</label><span class="price">89,90 €</span></div>
+      <div class="devis-total"><span>Total TTC</span><strong id="totalVal">0,00 €</strong></div>
+    </div>
+
+    <div class="devis-panel">
+      <h3>📄 Mon Devis</h3>
+      <div id="previewLines"><p style="color:var(--muted);font-size:0.85rem;font-style:italic">Coche les articles pour les ajouter…</p></div>
+      <div id="previewTotal"></div>
+      <div id="devisAlert" style="margin-top:0.8rem"></div>
+    </div>
+  </div>
+
+  <button class="btn btn-orange" onclick="analyzeDevis()">Analyser mon devis</button>
+  <div id="devisResult" style="margin-top:1rem"></div>
+
+  <br><br>
+  <button class="btn" onclick="show('s5',document.querySelectorAll('.nav-btn')[4])">Niveau suivant : Évaluer →</button>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 5 — ÉVALUER
+══════════════════════════════════════ -->
+<section class="section" id="s5">
+  <span class="section-tag" style="background:rgba(249,115,22,0.12);color:var(--orange)">Niveau 5 — Évaluer</span>
+  <h2 class="section-title">Les 7 Étapes<br>de la Vente</h2>
+  <p class="section-desc">Lis chaque situation, <strong>réfléchis à ta réponse</strong>, formule-la mentalement ou à voix haute, puis clique sur <em>"Révéler le corrigé"</em> pour vérifier.</p>
+
+  <div class="infobox tip">
+    <span class="infobox-icon">👷</span>
+    <div><strong>Contexte :</strong> Tu es vendeur-conseil au rayon plomberie chez Leroy Merlin. M. Bertrand entre dans le rayon. Mène la vente de A à Z.</div>
+  </div>
+
+  <div class="etape">
+    <div class="etape-head"><div class="etape-num">01</div><div><div class="etape-title">👋 ACCUEIL</div><div class="etape-sub">Première impression — mettre le client à l'aise</div></div></div>
+    <div class="etape-situation">🚶 M. Bertrand entre dans le rayon. Il semble hésitant, regarde les receveurs de douche sans oser interpeller quelqu'un.</div>
+    <div class="etape-question">❓ Que fais-tu en tant que vendeur-conseil ? Formule ta réponse avant de révéler.</div>
+    <details class="etape-details">
+      <summary>👁️ Révéler le corrigé</summary>
+      <div class="etape-body">
+        <div class="opt opt-bad">❌ Attendre qu'il vienne vous voir seul.</div>
+        <div class="opt opt-mid">⚠️ « Vous cherchez quelque chose de précis ? »</div>
+        <div class="opt opt-good">✅ « Bonjour ! Je suis [prénom], je m'occupe du rayon plomberie. Puis-je vous aider ? »</div>
+        <p>Le vendeur-conseil va à la rencontre du client. <strong>Sourire + bonjour + se présenter + proposer son aide</strong> = la formule gagnante.</p>
+        <div class="tip-box">💡 Règle d'or : <strong>Bonjour + prénom + rayon + proposition ouverte</strong> — dans cet ordre.</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="etape">
+    <div class="etape-head"><div class="etape-num">02</div><div><div class="etape-title">🔍 DÉCOUVERTE DES BESOINS</div><div class="etape-sub">Questions ouvertes — faire le tour du projet</div></div></div>
+    <div class="etape-situation">👷 « Oui… je cherche un receveur de douche pour remplacer mon ancienne baignoire. Mais je ne sais pas trop par où commencer… »</div>
+    <div class="etape-question">❓ Quelles questions poses-tu pour explorer son projet ?</div>
+    <details class="etape-details">
+      <summary>👁️ Révéler le corrigé</summary>
+      <div class="etape-body">
+        <div class="opt opt-bad">❌ « Voilà notre meilleur receveur, il fait 90×90. »</div>
+        <div class="opt opt-mid">⚠️ « C'est pour vous ou pour quelqu'un d'autre ? »</div>
+        <div class="opt opt-good">✅ « Quelle est la taille de votre salle de bain ? Qui l'utilise ? Quelles sont vos contraintes ? »</div>
+        <p>Ne jamais proposer un produit avant d'avoir fait le <strong>tour complet du projet</strong>. Un client qui ne sait pas par où commencer a besoin d'être guidé par des questions ouvertes.</p>
+        <div class="tip-box">💡 Méthode QQOQCP : <strong>Qui ? Quoi ? Où ? Quand ? Comment ? Pourquoi ?</strong></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="etape">
+    <div class="etape-head"><div class="etape-num">03</div><div><div class="etape-title">🎯 REFORMULATION</div><div class="etape-sub">Valider la compréhension — identifier le mobile SONCASE</div></div></div>
+    <div class="etape-situation">👷 « C'est pour moi et ma femme. La salle de bain fait environ 3m². Mon problème principal c'est le confort — j'en ai marre de l'eau froide le matin ! »</div>
+    <div class="etape-question">❓ Comment reformules-tu ce que tu as compris ? Quel mobile SONCASE identifies-tu ?</div>
+    <details class="etape-details">
+      <summary>👁️ Révéler le corrigé</summary>
+      <div class="etape-body">
+        <div class="opt opt-bad">❌ « D'accord, je vais vous montrer nos receveurs. »</div>
+        <div class="opt opt-mid">⚠️ « L'eau froide c'est souvent un problème de chauffe-eau. »</div>
+        <div class="opt opt-good">✅ « Si je comprends bien, votre priorité c'est l'eau chaude immédiate et le confort au quotidien — c'est bien ça ? »</div>
+        <p>Reformuler en miroir et valider montre au client qu'il a été écouté. Cela ancre tout l'argumentaire sur ce qui compte vraiment pour lui.</p>
+        <div class="tip-box">💡 Mobile détecté : <strong style="color:var(--cyan)">C — CONFORT</strong>. Tout l'argumentaire doit être orienté confort.</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="etape">
+    <div class="etape-head"><div class="etape-num">04</div><div><div class="etape-title">📋 ARGUMENTAIRE CAP</div><div class="etape-sub">Caractéristique → Avantage → Preuve, adapté au mobile</div></div></div>
+    <div class="etape-situation">👷 « Exactement ! Et je voudrais que ça soit facile à entretenir aussi. »</div>
+    <div class="etape-question">❓ Construis ton argumentaire CAP adapté au mobile CONFORT.</div>
+    <details class="etape-details">
+      <summary>👁️ Révéler le corrigé</summary>
+      <div class="etape-body">
+        <div class="opt opt-bad">❌ « Voici notre receveur le moins cher. »</div>
+        <div class="opt opt-mid">⚠️ « Ce receveur acrylique est très bien. Vous prendrez aussi le siphon ? »</div>
+        <div class="opt opt-good">✅ « Ce receveur en résine est très facile à entretenir (C), vous n'aurez aucune tâche difficile (A). Avec ce mitigeur thermostatique, même température garantie chaque matin — fini les mauvaises surprises ! (P) »</div>
+        <p>L'argument doit toujours être <strong>relié au mobile détecté</strong>. CONFORT → valoriser la facilité d'entretien et l'eau chaude constante, pas le prix.</p>
+        <div class="tip-box">💡 CAP = <strong>C</strong>aractéristique + <strong>A</strong>vantage client + <strong>P</strong>reuve / démonstration</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="etape">
+    <div class="etape-head"><div class="etape-num">05</div><div><div class="etape-title">🤝 TRAITEMENT DES OBJECTIONS</div><div class="etape-sub">Écouter, comprendre, rebondir avec empathie</div></div></div>
+    <div class="etape-situation">👷 « Le thermostatique m'intéresse, mais c'est quand même assez cher… »</div>
+    <div class="etape-question">❓ Comment traites-tu cette objection prix ? Formule ta réponse.</div>
+    <details class="etape-details">
+      <summary>👁️ Révéler le corrigé</summary>
+      <div class="etape-body">
+        <div class="opt opt-bad">❌ « Oui c'est vrai que c'est cher. On peut enlever si vous voulez. »</div>
+        <div class="opt opt-mid">⚠️ « C'est un investissement durable, la garantie est de 2 ans. »</div>
+        <div class="opt opt-good">✅ « Je comprends votre réaction. Mais pensez-y : fini les réglages chaque matin, vous économisez de l'eau — il s'amortit en quelques mois. »</div>
+        <p>Ne jamais céder immédiatement sur le prix. <strong>Empathie d'abord</strong>, puis valorisation du ROI concret. L'objection prix est souvent une demande de réassurance.</p>
+        <div class="tip-box">💡 <strong>Écouter → Empathie → Argument valeur → Preuve chiffrée</strong></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="etape">
+    <div class="etape-head"><div class="etape-num">06</div><div><div class="etape-title">🧮 TOUR DE PROJET & DEVIS</div><div class="etape-sub">Ne rien oublier — maximiser le panier moyen</div></div></div>
+    <div class="etape-situation">👷 « Bon, vous m'avez convaincu. Qu'est-ce que j'ai besoin d'autre pour l'installation ? »</div>
+    <div class="etape-question">❓ Liste tous les articles nécessaires pour un devis complet. N'oublie rien !</div>
+    <details class="etape-details">
+      <summary>👁️ Révéler le corrigé</summary>
+      <div class="etape-body">
+        <div class="opt opt-bad">❌ « Rien d'autre, c'est livré avec le receveur. »</div>
+        <div class="opt opt-mid">⚠️ « Le siphon et le mastic. »</div>
+        <div class="opt opt-good">✅ Siphon Ø40 + base béton cellulaire + mastic silicone + tube PVC Ø40 + colle PVC + gants + lunettes + proposition livraison</div>
+        <table class="tbl" style="margin-top:0.8rem">
+          <thead><tr><th>Article</th><th>Catégorie</th><th>Prix</th></tr></thead>
+          <tbody>
+            <tr><td>Receveur douche résine</td><td><span class="badge b-cyan">Principal</span></td><td>~190 €</td></tr>
+            <tr><td>Mitigeur thermostatique</td><td><span class="badge b-cyan">Complémentaire</span></td><td>~90 €</td></tr>
+            <tr><td>Siphon Ø40</td><td><span class="badge b-orange">Accessoire</span></td><td>~18 €</td></tr>
+            <tr><td>Base béton cellulaire</td><td><span class="badge b-orange">Accessoire</span></td><td>~30 €</td></tr>
+            <tr><td>Tube PVC + coude</td><td><span class="badge b-orange">Accessoire</span></td><td>~16 €</td></tr>
+            <tr><td>Mastic + Colle PVC</td><td><span class="badge b-green">Consommable</span></td><td>~16 €</td></tr>
+            <tr><td>Gants + lunettes EPI</td><td><span class="badge b-yellow">EPI</span></td><td>~10 €</td></tr>
+            <tr><td colspan="2"><strong>TOTAL PANIER</strong></td><td><strong style="color:var(--yellow)">~370 €</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="tip-box">💡 Devis complet = produit principal + accessoires + consommables + EPI + service</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="etape">
+    <div class="etape-head"><div class="etape-num">07</div><div><div class="etape-title">👍 PRISE DE CONGÉ</div><div class="etape-sub">Fidéliser — laisser une bonne impression durable</div></div></div>
+    <div class="etape-situation">👷 « Super, merci beaucoup pour tous ces conseils ! »</div>
+    <div class="etape-question">❓ Formule ta phrase de congé idéale avant de révéler.</div>
+    <details class="etape-details">
+      <summary>👁️ Révéler le corrigé</summary>
+      <div class="etape-body">
+        <div class="opt opt-bad">❌ « De rien. » (et vous retournez à votre rayon)</div>
+        <div class="opt opt-good">✅ « Avec plaisir M. Bertrand ! Voici votre devis. N'hésitez pas à m'appeler si vous avez des questions pendant l'installation. Bonne journée ! »</div>
+        <p>On <strong>remercie par le nom</strong>, on remet le devis, on laisse la porte ouverte pour le SAV. Un bon congé fidélise et génère du bouche-à-oreille positif.</p>
+        <div class="tip-box">💡 Congé = <strong>Remercier + Nom + Devis + Disponibilité SAV + Formule de politesse</strong></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="infobox success" style="margin-top:1.5rem">
+    <span class="infobox-icon">🏆</span>
+    <div><strong>Bilan :</strong> En suivant les 7 étapes, le panier moyen atteint <strong>~370 €</strong> au lieu de ~190 € pour un receveur seul. C'est ça, le vendeur-conseil !</div>
+  </div>
+
+  <br>
+  <button class="btn" onclick="show('s6',document.querySelectorAll('.nav-btn')[5])">Niveau suivant : Créer →</button>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 6 — CRÉER
+══════════════════════════════════════ -->
+<section class="section" id="s6">
+  <span class="section-tag" style="background:rgba(236,72,153,0.12);color:#ec4899">Niveau 6 — Créer</span>
+  <h2 class="section-title">Crée ta Vente<br>de A à Z</h2>
+  <p class="section-desc">Créer, c'est le sommet de la taxonomie de Bloom. Utilise la checklist pour construire ta propre vente, puis entraîne-toi sur les scénarios SONCASE.</p>
+
+  <!-- CHECKLIST -->
+  <h3 style="font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.06em;color:#ec4899;margin-bottom:0.5rem">✅ Checklist Vendeur-Conseil</h3>
+  <p style="color:var(--muted);font-size:0.87rem;margin-bottom:0.8rem">Coche chaque étape au fur et à mesure de ta vente réelle ou simulée.</p>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem">Complété : <span id="checkCount" style="color:var(--green);font-weight:800">0</span> / 18 étapes</div>
+
+  <div class="phase-label">Phase 1 — Accueil</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Sourire, saluer le client chaleureusement</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Se présenter (prénom + rayon)</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Proposer son aide sans s'imposer</div>
+
+  <div class="phase-label">Phase 2 — Découverte des besoins</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Poser une question ouverte sur le projet</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Explorer : Qui ? Quoi ? Où ? Quand ? Pourquoi ?</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Identifier le mobile SONCASE dominant</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Écouter sans interrompre</div>
+
+  <div class="phase-label">Phase 3 — Tour de projet</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Identifier le produit principal</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Proposer les ventes complémentaires (accessoires)</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Proposer les ventes supplémentaires (EPI, finitions)</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Proposer les services associés (livraison, pose)</div>
+
+  <div class="phase-label">Phase 4 — Argumentaire</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Argumenter avec la méthode CAP</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Adapter l'argument au mobile SONCASE</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Montrer le produit, le faire toucher</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Traiter les objections avec empathie</div>
+
+  <div class="phase-label">Phase 5 — Devis & conclusion</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Présenter un devis complet et lisible</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Reformuler le projet et valider avec le client</div>
+  <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div>Prendre congé : remercier, nom, disponibilité SAV</div>
+
+  <br>
+
+  <!-- SCÉNARIOS -->
+  <h3 style="font-family:'Bebas Neue';font-size:1.3rem;letter-spacing:.06em;color:#ec4899;margin-bottom:0.5rem">🎭 Scénarios SONCASE — Entraînement</h3>
+  <p style="color:var(--muted);font-size:0.87rem;margin-bottom:1.2rem">Pour chaque scénario, mène la vente complète. Révèle le corrigé pour valider ta stratégie.</p>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-num">01</span><div><div class="scenario-title">Installation d'un receveur de douche</div><div class="scenario-mobile">Mobile : 🔴 Sécurité</div></div></div>
+    <div class="scenario-body">
+      <p class="scenario-context">M. Leblanc, 45 ans, cherche à remplacer sa vieille baignoire. Il a des parents âgés qui lui rendent souvent visite. Sa principale préoccupation : éviter les accidents de glissade.</p>
+      <div class="scenario-task"><strong>Ta mission :</strong> Accueille-le, découvre son projet, propose un receveur antidérapant, les accessoires, les EPI, et propose une livraison. Adapte ton argumentaire au mobile Sécurité.</div>
+    </div>
+    <details class="scenario-details">
+      <summary>✅ Voir le corrigé vendeur</summary>
+      <div class="scenario-corrige">
+        <div class="step-row"><span class="step-badge">1</span><span class="step-text"><strong>Accueil :</strong> « Bonjour M. Leblanc, je suis [prénom], rayon plomberie. Puis-je vous aider ? »</span></div>
+        <div class="step-row"><span class="step-badge">2</span><span class="step-text"><strong>Découverte :</strong> « Parlez-moi de votre projet. C'est pour une rénovation ? Qui utilise cette salle de bain ? »</span></div>
+        <div class="step-row"><span class="step-badge">3</span><span class="step-text"><strong>Reformulation + mobile :</strong> « Si je comprends bien, votre priorité est que vos parents utilisent la douche en toute sécurité — c'est bien ça ? » → Mobile : <strong>Sécurité</strong></span></div>
+        <div class="step-row"><span class="step-badge">4</span><span class="step-text"><strong>Argumentaire CAP :</strong> « Ce modèle dispose d'une surface rainurée antidérapante (C) qui offre une adhérence maximale (A) — idéal pour les personnes âgées, certifié PMR (P). »</span></div>
+        <div class="step-row"><span class="step-badge">5</span><span class="step-text"><strong>Tour de projet :</strong> Siphon Ø40 + base béton cellulaire + mastic + PVC + EPI + barre d'appui (vente supplémentaire) + livraison</span></div>
+        <div class="step-row"><span class="step-badge">6</span><span class="step-text"><strong>Objection prix :</strong> « Je comprends. Mais pensez à la tranquillité d'esprit pour toute la famille — et notre service de livraison vous évite tout tracas. »</span></div>
+        <div class="step-row"><span class="step-badge">7</span><span class="step-text"><strong>Congé :</strong> « Voici votre devis M. Leblanc. N'hésitez pas à me rappeler si vous avez des questions. Bonne journée ! »</span></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-num">02</span><div><div class="scenario-title">Réduire la facture d'eau</div><div class="scenario-mobile">Mobile : 🟡 Argent</div></div></div>
+    <div class="scenario-body">
+      <p class="scenario-context">Mme Durand arrive avec sa facture d'eau en main. Elle cherche une solution pour réduire sa consommation. Elle a une maison de 4 personnes et une facture très élevée.</p>
+      <div class="scenario-task"><strong>Ta mission :</strong> Identifie les équipements hydro-économes, calcule les économies potentielles, construis un argumentaire centré sur le retour sur investissement.</div>
+    </div>
+    <details class="scenario-details">
+      <summary>✅ Voir le corrigé vendeur</summary>
+      <div class="scenario-corrige">
+        <div class="step-row"><span class="step-badge">1</span><span class="step-text"><strong>Mobile : Argent.</strong> Chiffrer les économies est essentiel. Prépare un mini calcul ROI.</span></div>
+        <div class="step-row"><span class="step-badge">2</span><span class="step-text"><strong>Produits :</strong> Réducteurs de débit / mousseurs (−30%), chasse d'eau double commande (−40%), joints si fuite.</span></div>
+        <div class="step-row"><span class="step-badge">3</span><span class="step-text"><strong>Argument chiffré :</strong> « Un mousseur à 3 € peut vous économiser 30% sur votre conso d'eau. Sur 4 personnes, ~50 €/an d'économies — amorti en 2 semaines ! »</span></div>
+        <div class="step-row"><span class="step-badge">4</span><span class="step-text"><strong>Tour de projet :</strong> Kit économies d'eau complet + détecteur de fuite + joints de rechange.</span></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head"><span class="scenario-num">03</span><div><div class="scenario-title">Moderniser la cuisine</div><div class="scenario-mobile">Mobile : 🟢 Nouveauté</div></div></div>
+    <div class="scenario-body">
+      <p class="scenario-context">Julien, 32 ans, vient de refaire sa cuisine. Il a vu sur Instagram des robinets avec détection infrarouge. Il a un bon budget et veut du high-tech.</p>
+      <div class="scenario-task"><strong>Ta mission :</strong> Propose les produits innovants du rayon (robinet infrarouge, filtre intégré), valorise l'aspect technologique, propose des ventes complémentaires en lien avec la modernité.</div>
+    </div>
+    <details class="scenario-details">
+      <summary>✅ Voir le corrigé vendeur</summary>
+      <div class="scenario-corrige">
+        <div class="step-row"><span class="step-badge">1</span><span class="step-text"><strong>Mobile : Nouveauté.</strong> Valorise les fonctionnalités innovantes, l'aspect "maison connectée".</span></div>
+        <div class="step-row"><span class="step-badge">2</span><span class="step-text"><strong>Produits :</strong> Robinet infrarouge (économie eau + hygiène), robinet douchette rétractable, filtre à eau intégré.</span></div>
+        <div class="step-row"><span class="step-badge">3</span><span class="step-text"><strong>Argument :</strong> « Ce modèle vient de sortir — il détecte le mouvement de la main. Plus besoin de toucher le robinet quand on cuisine ! »</span></div>
+        <div class="step-row"><span class="step-badge">4</span><span class="step-text"><strong>Tour de projet :</strong> Kit raccordement multicouche + téflon + joints neufs pour une installation impeccable.</span></div>
+      </div>
+    </details>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  Lycée Professionnel François de Mahy · Le Tampon, La Réunion<br>
+  CAP CSVCPTH — Vendeur-Conseil en Produits Techniques de l'Habitat · Cours interactif Plomberie
+</div>
+
+<script>
+// ── Navigation ──
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(function(b){ b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ── QCM ──
+function qcm(btn, result, fbId, msg) {
+  var block = btn.closest('.qcm');
+  if (block.dataset.done) return;
+  block.dataset.done = '1';
+  btn.classList.add(result);
+  block.querySelectorAll('.choice').forEach(function(b){
+    if (b !== btn) b.classList.add('disabled');
+  });
+  var fb = document.getElementById(fbId);
+  fb.textContent = msg;
+  fb.className = 'feedback show ' + result;
+}
+
+// ── Tabs fiches produit ──
+function tab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Devis ──
+var PRICES = {d1:189.90,d2:18.50,d3:12.90,d4:3.20,d5:29.90,d6:8.90,d7:4.50,d8:5.90,d9:7.20,d10:149.00,d11:89.90};
+var LABELS = {d1:'Receveur 90×90 résine',d2:'Siphon Ø40',d3:'Tube PVC Ø40',d4:'Coude PVC 45°',d5:'Base béton cellulaire',d6:'Mastic silicone',d7:'Gants de travail',d8:'Lunettes protection',d9:'Colle PVC',d10:'Pare-douche',d11:'Mitigeur thermostatique'};
+
+function updateDevis() {
+  var total = 0, lines = '', count = 0;
+  Object.keys(PRICES).forEach(function(id) {
+    var cb = document.getElementById(id);
+    if (cb && cb.checked) {
+      total += PRICES[id];
+      count++;
+      lines += '<div class="preview-line"><span>' + LABELS[id] + '</span><span>' + PRICES[id].toFixed(2) + ' €</span></div>';
+    }
+  });
+  var linesEl = document.getElementById('previewLines');
+  var totalEl = document.getElementById('previewTotal');
+  var valEl = document.getElementById('totalVal');
+  linesEl.innerHTML = count > 0 ? lines : '<p style="color:var(--muted);font-size:0.85rem;font-style:italic">Coche les articles…</p>';
+  totalEl.innerHTML = count > 0 ? '<div class="preview-total"><span>Total TTC</span><span>' + total.toFixed(2) + ' €</span></div>' : '';
+  valEl.textContent = total.toFixed(2) + ' €';
+}
+
+function analyzeDevis() {
+  var essential = ['d1','d2','d5','d6'];
+  var missing = essential.filter(function(id){ return !document.getElementById(id).checked; });
+  var hasEPI = document.getElementById('d7').checked || document.getElementById('d8').checked;
+  var el = document.getElementById('devisResult');
+  if (missing.length === 0) {
+    var epiWarn = !hasEPI ? ' ⚠️ Pense aux EPI (gants, lunettes) pour la sécurité de ton client !' : '';
+    el.innerHTML = '<div class="infobox success"><span class="infobox-icon">✅</span><div><strong>Devis complet !</strong> Tous les éléments essentiels sont présents.' + epiWarn + '</div></div>';
+  } else {
+    var missingNames = missing.map(function(id){ return LABELS[id]; }).join(', ');
+    el.innerHTML = '<div class="infobox tip"><span class="infobox-icon">⚠️</span><div><strong>Devis incomplet.</strong> Il manque : <strong>' + missingNames + '</strong>. Un receveur ne peut pas être installé sans ces éléments !</div></div>';
+  }
+}
+
+// ── Checklist ──
+function toggleCheck(row) {
+  row.classList.toggle('done');
+  row.querySelector('.check-box').textContent = row.classList.contains('done') ? '✓' : '';
+  var done = document.querySelectorAll('.check-row.done').length;
+  document.getElementById('checkCount').textContent = done;
+  document.getElementById('progressFill').style.width = Math.round(done/18*100) + '%';
+}
+</script>
+</body>
+</html>
