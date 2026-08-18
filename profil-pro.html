@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Profil Pro — CSVCPTH</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f172a;
+  --bg2: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --cyan: #06b6d4;
+  --orange: #f97316;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #fbbf24;
+  --purple: #a855f7;
+  --pink: #ec4899;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); font-size:16px; }
+
+/* ── TOPBAR ── */
+.topbar {
+  position: sticky; top:0; z-index:100;
+  background: rgba(15,23,42,0.96);
+  border-bottom: 2px solid var(--purple);
+  backdrop-filter: blur(8px);
+  padding: 0.7rem 1rem;
+  display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap;
+}
+.topbar a { color:var(--muted); text-decoration:none; font-size:0.8rem; font-weight:700; }
+.topbar a:hover { color:var(--cyan); }
+.topbar .brand { font-family:'Bebas Neue',sans-serif; letter-spacing:0.08em; color:var(--purple); font-size:1.1rem; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #3b0764 50%, #0f172a 100%);
+  text-align: center; padding: 3rem 1.5rem 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.hero-badge {
+  display:inline-block; font-size:0.72rem; font-weight:700;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--purple); background:rgba(168,85,247,0.1);
+  border:1px solid rgba(168,85,247,0.3);
+  padding:0.3rem 1rem; border-radius:2rem; margin-bottom:1rem;
+}
+.hero h1 {
+  font-family:'Bebas Neue',sans-serif;
+  font-size: clamp(2.6rem,8vw,5rem);
+  letter-spacing:0.05em; line-height:1;
+  color:#fff; margin-bottom:0.5rem;
+}
+.hero h1 span { color:var(--purple); }
+.hero p { color:var(--muted); font-size:1rem; max-width:620px; margin:0 auto; line-height:1.65; }
+
+/* ── SECTIONS ── */
+.wrap { max-width:900px; margin:0 auto; padding:2rem 1rem 4rem; }
+.block { margin-bottom:2.4rem; }
+.block-title { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.05em; margin-bottom:0.6rem; }
+.block-desc { color:var(--muted); font-size:0.9rem; line-height:1.7; margin-bottom:1.2rem; max-width:680px; }
+
+/* ── INFO BOX ── */
+.infobox {
+  display:flex; gap:0.8rem; align-items:flex-start;
+  padding:0.9rem 1.1rem; border-radius:0.75rem;
+  font-size:0.88rem; line-height:1.6; margin-bottom:1.4rem;
+}
+.infobox.tip { background:rgba(251,191,36,0.08); border:1px solid rgba(251,191,36,0.2); color:#fde68a; }
+.infobox.info { background:rgba(6,182,212,0.08); border:1px solid rgba(6,182,212,0.2); color:#a5f3fc; }
+.infobox.success { background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.2); color:#bbf7d0; }
+.infobox.purple { background:rgba(168,85,247,0.08); border:1px solid rgba(168,85,247,0.2); color:#e9d5ff; }
+.infobox-icon { font-size:1.1rem; flex-shrink:0; margin-top:1px; }
+
+/* ── NAME INPUT ── */
+.nameRow { display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; margin-bottom:1.6rem; }
+.nameRow label { font-size:0.85rem; font-weight:700; color:var(--muted); }
+.nameRow input {
+  flex:1; min-width:220px; background:var(--bg2); border:1.5px solid var(--border);
+  border-radius:0.55rem; padding:0.6rem 0.9rem; color:var(--text); font-size:0.9rem;
+  font-family:'Nunito',sans-serif;
+}
+.nameRow input:focus { outline:none; border-color:var(--purple); }
+
+/* ── QUESTION ── */
+.qblock { background:var(--bg2); border:1px solid var(--border); border-radius:0.9rem; padding:1.1rem 1.2rem; margin-bottom:0.8rem; }
+.qblock-text { font-weight:700; font-size:0.92rem; margin-bottom:0.8rem; line-height:1.5; }
+.qblock-text em { font-family:monospace; font-size:0.76rem; color:var(--purple); font-style:normal; margin-right:0.4rem; }
+.scale-row { display:grid; grid-template-columns:repeat(4,1fr); gap:0.5rem; }
+.scale-btn {
+  background:rgba(255,255,255,0.03); border:1.5px solid var(--border);
+  border-radius:0.6rem; padding:0.55rem 0.4rem;
+  cursor:pointer; font-size:0.74rem; color:var(--muted); text-align:center;
+  transition:all 0.18s; font-family:'Nunito',sans-serif; line-height:1.3;
+}
+.scale-btn:hover { border-color:var(--purple); color:var(--text); background:rgba(168,85,247,0.08); }
+.scale-btn.selected { border-color:var(--purple); background:rgba(168,85,247,0.18); color:#e9d5ff; font-weight:700; }
+@media(max-width:500px){ .scale-row{ grid-template-columns:repeat(2,1fr); } }
+
+/* ── PROGRESS ── */
+.progress-bar { height:8px; background:var(--border); border-radius:4px; margin-bottom:0.6rem; overflow:hidden; position:sticky; top:52px; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--purple),var(--cyan)); border-radius:4px; transition:width 0.3s; }
+.progress-label { font-size:0.78rem; color:var(--muted); margin-bottom:1.2rem; text-align:center; }
+
+/* ── BTN ── */
+.btn {
+  display:inline-flex; align-items:center; gap:0.4rem;
+  padding:0.7rem 1.4rem; border-radius:0.6rem;
+  font-size:0.9rem; font-weight:700; cursor:pointer;
+  border:1.5px solid var(--purple); background:rgba(168,85,247,0.12); color:var(--purple);
+  transition:all 0.18s; font-family:'Nunito',sans-serif;
+}
+.btn:hover { background:rgba(168,85,247,0.22); transform:translateY(-1px); }
+.btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+.btn-cyan { border-color:var(--cyan); background:rgba(6,182,212,0.1); color:var(--cyan); }
+.btn-cyan:hover { background:rgba(6,182,212,0.2); }
+.btn-green { border-color:var(--green); background:rgba(34,197,94,0.1); color:var(--green); }
+.btn-green:hover { background:rgba(34,197,94,0.2); }
+.btn-ghost { border-color:var(--border); background:transparent; color:var(--muted); }
+.btn-ghost:hover { border-color:var(--muted); color:var(--text); }
+.btn-row { display:flex; gap:0.7rem; flex-wrap:wrap; margin-top:1rem; }
+
+/* ── SAVED BANNER ── */
+.savebar {
+  display:none; background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.25);
+  border-radius:0.75rem; padding:0.9rem 1.1rem; margin-bottom:1.6rem;
+  font-size:0.87rem; color:#bbf7d0; line-height:1.6;
+}
+.savebar.show { display:block; }
+.savebar .btn-row { margin-top:0.6rem; }
+
+/* ── RESULTS ── */
+#results { display:none; }
+#results.show { display:block; animation: fadeUp 0.4s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+.code-display {
+  text-align:center; padding:1.5rem; background:var(--bg2); border:1px solid var(--border);
+  border-radius:0.9rem; margin-bottom:1.5rem;
+}
+.code-display .code { font-family:'Bebas Neue',sans-serif; font-size:3rem; letter-spacing:0.15em; color:var(--purple); }
+.code-display .code-sub { font-size:0.85rem; color:var(--muted); margin-top:0.3rem; }
+
+.radar-wrap { background:var(--bg2); border:1px solid var(--border); border-radius:0.9rem; padding:1rem; margin-bottom:1.5rem; overflow:auto; }
+.radar-wrap svg { width:100%; max-width:420px; display:block; margin:0 auto; }
+
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+.card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:0.9rem; padding:1.2rem;
+  border-top: 3px solid var(--purple);
+}
+.card h3 { font-size:1rem; font-weight:800; margin-bottom:0.5rem; }
+.card p { font-size:0.83rem; color:var(--muted); line-height:1.65; margin-bottom:0.5rem; }
+.card ul { margin:0.4rem 0 0.6rem 1.1rem; font-size:0.82rem; color:var(--muted); line-height:1.7; }
+.card .tagline { font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:0.3rem; }
+
+.keyword-chip { display:inline-block; background:rgba(168,85,247,0.12); border:1px solid rgba(168,85,247,0.3); color:#e9d5ff; font-size:0.78rem; font-weight:700; padding:0.3rem 0.8rem; border-radius:2rem; margin:0.2rem 0.3rem 0.2rem 0; }
+
+.synth-box { background:var(--bg2); border:1px solid var(--border); border-radius:0.9rem; padding:1.3rem; margin-bottom:1.5rem; font-size:0.92rem; line-height:1.8; }
+.synth-box strong { color:var(--text); }
+
+.check-row {
+  display:flex; align-items:center; gap:0.8rem;
+  padding:0.6rem 0; border-bottom:1px solid var(--border);
+  cursor:pointer; font-size:0.87rem; color:var(--muted); transition:color 0.18s;
+}
+.check-row:hover { color:var(--text); }
+.check-box {
+  width:20px; height:20px; border-radius:0.35rem;
+  border:2px solid var(--border); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.7rem; transition:all 0.18s;
+}
+.check-row.done .check-box { background:var(--green); border-color:var(--green); }
+.check-row.done { color:var(--muted); text-decoration:line-through; opacity:0.6; }
+
+/* ── FOOTER ── */
+.footer { text-align:center; padding:2rem 1rem; font-size:0.78rem; color:var(--muted); border-top:1px solid var(--border); margin-top:2rem; }
+
+/* ── PRINT ── */
+@media print {
+  .topbar, .btn-row, #testArea, .savebar, .no-print { display:none !important; }
+  body { background:#fff; color:#111; }
+  .wrap { max-width:100%; padding:0; }
+  #results { display:block !important; }
+  .radar-wrap, .card, .synth-box, .code-display { background:#fff !important; border:1px solid #ccc !important; break-inside:avoid; }
+  .card p, .card ul, .code-sub, .synth-box, .card h3 { color:#111 !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">🧭 MON PROFIL PRO</span>
+  <a href="index.html">← Retour au cours Plomberie</a>
+</div>
+
+<div class="hero">
+  <div class="hero-badge">CSVCPTH · Développement personnel · Lycée François de Mahy</div>
+  <h1>MON PROFIL <span>PRO</span></h1>
+  <p>Un outil pour mieux te connaître, préparer tes entretiens et cibler les entreprises qui te correspondent — vendeur-conseil habitat ou alimentation.</p>
+</div>
+
+<div class="wrap">
+
+  <!-- POURQUOI PAS LE MBTI -->
+  <div class="block">
+    <div class="infobox purple">
+      <span class="infobox-icon">💡</span>
+      <div>
+        <strong>Pourquoi pas le MBTI ?</strong> Le MBTI est populaire mais peu fiable scientifiquement et il ne dit rien sur un métier ou une entreprise. Ici, on utilise deux outils utilisés en orientation professionnelle (Pôle Emploi / ONISEP) et en vente : le <strong>RIASEC</strong> (tes centres d'intérêt professionnels, pour cibler des secteurs et des enseignes) et un <strong>style relationnel de vente</strong> (comment tu es le plus efficace face à un client). C'est un outil pédagogique d'auto-positionnement, pas un test certifié — sers-t'en comme point de départ pour en discuter avec ton professeur.
+      </div>
+    </div>
+  </div>
+
+  <!-- BANNIÈRE PROFIL RETROUVÉ -->
+  <div class="savebar" id="savebar">
+    <span id="savebarText"></span>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="restoreSaved()">👁️ Revoir ce profil</button>
+      <button class="btn btn-ghost" onclick="dismissSaved()">Faire un nouveau test</button>
+    </div>
+  </div>
+
+  <div id="testArea">
+    <!-- PRÉNOM -->
+    <div class="block">
+      <div class="nameRow">
+        <label for="studentName">Ton prénom + nom :</label>
+        <input type="text" id="studentName" placeholder="Ex. Kelly RIVIÈRE">
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="progress-label"><span id="progressCount">0</span> / 30 questions répondues</div>
+
+    <!-- RIASEC -->
+    <div class="block">
+      <span class="hero-badge" style="color:var(--cyan);background:rgba(6,182,212,0.1);border-color:rgba(6,182,212,0.3)">Partie 1 / 2</span>
+      <h2 class="block-title">Mes centres d'intérêt professionnels (RIASEC)</h2>
+      <p class="block-desc">Pour chaque phrase, choisis la réponse qui te correspond le mieux dans le cadre du métier de vendeur-conseil. Il n'y a pas de bonne ou de mauvaise réponse.</p>
+      <div id="riasecQuestions"></div>
+    </div>
+
+    <!-- STYLE -->
+    <div class="block">
+      <span class="hero-badge" style="color:var(--orange);background:rgba(249,115,22,0.1);border-color:rgba(249,115,22,0.3)">Partie 2 / 2</span>
+      <h2 class="block-title">Mon style relationnel face au client</h2>
+      <p class="block-desc">Imagine-toi en situation de vente au rayon. Réponds selon ce que tu ferais spontanément.</p>
+      <div id="styleQuestions"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" id="submitBtn" onclick="showResults()" disabled>🔍 Voir mon profil (répondez à tout)</button>
+    </div>
+  </div>
+
+  <!-- RÉSULTATS -->
+  <div id="results">
+    <div class="block" id="resultsPrintArea">
+      <span class="hero-badge" style="color:var(--green);background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.3)">Résultats</span>
+      <h2 class="block-title">Le profil de <span id="resName">—</span></h2>
+      <p class="block-desc" id="resDate"></p>
+
+      <div class="code-display">
+        <div class="code" id="hollandCode">———</div>
+        <div class="code-sub">Ton code RIASEC dominant</div>
+      </div>
+
+      <h3 class="block-title" style="font-size:1.15rem">🎯 Tes centres d'intérêt professionnels</h3>
+      <div class="radar-wrap"><svg id="radarRiasec" viewBox="0 0 320 320"></svg></div>
+      <div class="card-grid" id="riasecCards"></div>
+
+      <h3 class="block-title" style="font-size:1.15rem">🤝 Ton style relationnel de vente</h3>
+      <div class="radar-wrap"><svg id="radarStyle" viewBox="0 0 320 320"></svg></div>
+      <div class="card-grid" id="styleCards"></div>
+
+      <h3 class="block-title" style="font-size:1.15rem">📝 Synthèse</h3>
+      <div class="synth-box" id="synthText"></div>
+
+      <h3 class="block-title" style="font-size:1.15rem">🏢 Entreprises et secteurs à cibler</h3>
+      <div class="card-grid" id="enterpriseCards"></div>
+
+      <h3 class="block-title" style="font-size:1.15rem">🔑 Mots-clés pour ton CV / lettre de motivation</h3>
+      <div style="margin-bottom:1.5rem" id="keywordChips"></div>
+
+      <h3 class="block-title" style="font-size:1.15rem">✅ Checklist avant un entretien d'embauche</h3>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:0.9rem;padding:1.1rem 1.2rem;margin-bottom:1.5rem" id="checklistBox"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-cyan" onclick="window.print()">📥 Télécharger mon profil (PDF)</button>
+      <button class="btn btn-green" onclick="exportJSON()">💾 Sauvegarder mes résultats (.json)</button>
+      <label class="btn btn-ghost" style="cursor:pointer">📂 Recharger un fichier .json<input type="file" accept="application/json" onchange="importJSON(event)" style="display:none"></label>
+      <button class="btn btn-ghost" onclick="restartTest()">🔄 Refaire le test</button>
+    </div>
+    <div class="infobox info" style="margin-top:1rem">
+      <span class="infobox-icon">💾</span>
+      <div><strong>Pour retrouver ton profil plus tard</strong> (y compris sur un autre ordinateur du lycée) : clique sur <strong>"Sauvegarder mes résultats"</strong> et garde le fichier .json sur ta clé USB ou ton espace personnel. Tu pourras le recharger avec le bouton <strong>"Recharger un fichier .json"</strong>.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Lycée Professionnel François de Mahy · Le Tampon, La Réunion<br>
+  CAP CSVCPTH — Développement personnel · Outil pédagogique d'auto-positionnement (non certifié)
+</div>
+
+<script>
+/* ═══════════════ DONNÉES ═══════════════ */
+
+var RIASEC_Q = [
+  {t:'R', q:"J'aime comprendre comment fonctionne un objet ou un outil avant de le conseiller à un client."},
+  {t:'R', q:"Je suis à l'aise pour manipuler des produits techniques (tuyaux, outils, matériel, machines)."},
+  {t:'R', q:"Je préfère les tâches concrètes et pratiques aux tâches théoriques."},
+  {t:'I', q:"J'aime comparer plusieurs produits pour trouver la meilleure solution pour le client."},
+  {t:'I', q:"Je me pose beaucoup de questions et j'aime chercher des réponses précises."},
+  {t:'I', q:"Comprendre le \"pourquoi\" du besoin d'un client m'intéresse plus que juste vendre vite."},
+  {t:'A', q:"J'aime présenter les produits ou un rayon de façon originale et soignée."},
+  {t:'A', q:"J'ai souvent des idées pour rendre un espace de vente plus attractif."},
+  {t:'A', q:"J'aime sortir des méthodes toutes faites pour trouver ma propre façon de faire."},
+  {t:'S', q:"J'aime discuter avec les clients et comprendre vraiment leurs besoins."},
+  {t:'S', q:"Aider quelqu'un à résoudre son problème me procure une vraie satisfaction."},
+  {t:'S', q:"Je reste patient(e) et à l'écoute même avec un client difficile."},
+  {t:'E', q:"J'aime convaincre et persuader."},
+  {t:'E', q:"Atteindre un objectif de vente me motive."},
+  {t:'E', q:"Je prends facilement des initiatives sans qu'on me le demande."},
+  {t:'C', q:"J'aime que les rayons, prix et devis soient bien organisés et sans erreur."},
+  {t:'C', q:"Je suis rigoureux(se) dans le suivi des stocks, prix et procédures."},
+  {t:'C', q:"Respecter une méthode de vente étape par étape me rassure."}
+];
+
+var STYLE_Q = [
+  {t:'meneur', q:"Je vais droit au but avec les clients, sans tourner autour du pot."},
+  {t:'meneur', q:"J'aime prendre les décisions rapidement."},
+  {t:'meneur', q:"Face à une objection, je reste ferme et je propose une solution tout de suite."},
+  {t:'communicant', q:"Je crée facilement une bonne ambiance avec les clients."},
+  {t:'communicant', q:"J'aime raconter des exemples concrets pour convaincre."},
+  {t:'communicant', q:"Je suis à l'aise pour aller vers un inconnu et engager la conversation."},
+  {t:'bienveillant', q:"Je prends le temps d'écouter le client avant de proposer quoi que ce soit."},
+  {t:'bienveillant', q:"Je préfère une relation de confiance sur la durée à une vente rapide."},
+  {t:'bienveillant', q:"Je reste calme même si le client est stressé ou pressé."},
+  {t:'rigoureux', q:"Je vérifie toujours les détails d'un devis avant de le présenter."},
+  {t:'rigoureux', q:"Je préfère suivre une méthode précise plutôt qu'improviser."},
+  {t:'rigoureux', q:"La qualité et l'exactitude de mon travail comptent avant la rapidité."}
+];
+
+var SCALE_LABELS = ["Pas du tout d'accord","Plutôt pas d'accord","Plutôt d'accord","Tout à fait d'accord"];
+
+var RIASEC_INFO = {
+  R: { name:"Réaliste", color:"#06b6d4", pitch:"Tu aimes le concret, la technique, manipuler de vrais produits.",
+    qualities:["Sens pratique","À l'aise avec les objets techniques","Efficace sur le terrain"],
+    enterprises:["Leroy Merlin, Point.P, Bricorama, Weldom (bricolage / matériaux)","Boucheries, poissonneries, artisans (produits alimentaires techniques)","Jardineries, quincailleries"],
+    keywords:["sens pratique","autonome","efficace"] },
+  I: { name:"Investigateur", color:"#a855f7", pitch:"Tu aimes comprendre, comparer et analyser avant de conseiller.",
+    qualities:["Esprit d'analyse","Curiosité","Rigueur dans le diagnostic du besoin"],
+    enterprises:["Rayons techniques spécialisés (électricité, chauffage, plomberie)","Magasins bio / diététique où le conseil nutritionnel compte","Enseignes à forte expertise produit (Point.P, Boulanger)"],
+    keywords:["analytique","curieux(se)","méthodique"] },
+  A: { name:"Artistique", color:"#ec4899", pitch:"Tu aimes créer, mettre en valeur, sortir des sentiers battus.",
+    qualities:["Créativité","Sens esthétique","Originalité dans la présentation"],
+    enterprises:["Décoration / cuisine / salle de bain (déco Leroy Merlin, Ixina, Cuisinella)","Boulangeries-pâtisseries, primeurs qui mettent en scène leurs produits","Concept-stores, jardineries paysagères"],
+    keywords:["créatif(ve)","sens du visuel","original(e)"] },
+  S: { name:"Social", color:"#22c55e", pitch:"Tu aimes échanger, écouter, aider vraiment le client.",
+    qualities:["Écoute","Empathie","Patience"],
+    enterprises:["Commerces de proximité (U Express, Carrefour City, Casino Shop)","Magasins à forte relation client (artisans, jardineries, animaleries)","Coopératives / commerce équitable (Biocoop)"],
+    keywords:["à l'écoute","bienveillant(e)","relationnel(le)"] },
+  E: { name:"Entreprenant", color:"#f97316", pitch:"Tu aimes convaincre, atteindre des objectifs, prendre des initiatives.",
+    qualities:["Persuasion","Dynamisme","Goût du challenge"],
+    enterprises:["Grandes surfaces bricolage avec objectifs de vente (Leroy Merlin, Castorama, Doca Matériaux)","Grande distribution alimentaire (Carrefour, Jumbo, Casino, U)","Enseignes en développement / franchises"],
+    keywords:["dynamique","persuasif(ve)","orienté(e) résultats"] },
+  C: { name:"Conventionnel", color:"#fbbf24", pitch:"Tu aimes l'ordre, les procédures, un travail fiable et sans erreur.",
+    qualities:["Organisation","Rigueur","Fiabilité"],
+    enterprises:["Enseignes structurées avec process stricts (Point.P, Leroy Merlin, Carrefour)","Postes gestion de stock / caisse / logistique en magasin","Coopératives agricoles, centrales d'achat"],
+    keywords:["organisé(e)","rigoureux(se)","fiable"] }
+};
+
+var STYLE_INFO = {
+  meneur: { name:"Meneur / Décisif", color:"#f97316",
+    pitch:"Tu vas droit au but, tu décides vite, tu n'as pas peur d'affronter une objection.",
+    conseil:"En entretien, mets en avant ta capacité à prendre des initiatives et à assumer des responsabilités. Pense aussi à laisser le client s'exprimer avant de trancher.",
+    culture:"Enseignes avec objectifs clairs et autonomie (grande distribution avec primes sur objectifs, franchises).",
+    keywords:["déterminé(e)","décisif(ve)","orienté(e) action"] },
+  communicant: { name:"Communicant / Enthousiaste", color:"#ec4899",
+    pitch:"Tu crées facilement le contact, tu convaincs par l'énergie et des exemples concrets.",
+    conseil:"Valorise ton aisance relationnelle et ta capacité à créer un climat de confiance. Structure un peu plus ton argumentaire (méthode CAP) pour ne rien oublier.",
+    culture:"Enseignes avec une forte culture accueil / animation en magasin (commerces de proximité, réseaux dynamiques).",
+    keywords:["dynamique","enthousiaste","bon relationnel"] },
+  bienveillant: { name:"Bienveillant / À l'écoute", color:"#22c55e",
+    pitch:"Tu prends le temps d'écouter et de rassurer, tu construis une relation de confiance durable.",
+    conseil:"Valorise ta capacité d'écoute et ta patience. Entraîne-toi à conclure la vente sans attendre trop longtemps.",
+    culture:"Enseignes qui misent sur la fidélisation et le service (commerces de proximité, artisans, magasins spécialisés).",
+    keywords:["à l'écoute","patient(e)","fiable"] },
+  rigoureux: { name:"Rigoureux / Méthodique", color:"#06b6d4",
+    pitch:"Tu es précis(e), tu vérifies, tu prépares un devis sans erreur.",
+    conseil:"Mets en avant ta fiabilité et ta capacité à ne rien oublier dans un devis complet. Travaille aussi ton aisance à l'oral pour rester naturel.",
+    culture:"Enseignes avec process stricts et forte technicité (matériaux, quincaillerie, logistique).",
+    keywords:["précis(e)","organisé(e)","fiable"] }
+};
+
+/* ═══════════════ ÉTAT ═══════════════ */
+var riasecAnswers = new Array(RIASEC_Q.length).fill(null);
+var styleAnswers = new Array(STYLE_Q.length).fill(null);
+
+/* ═══════════════ RENDU DES QUESTIONS ═══════════════ */
+function renderQuestions(containerId, data, answers, prefix) {
+  var el = document.getElementById(containerId);
+  var html = '';
+  data.forEach(function(item, i) {
+    html += '<div class="qblock"><p class="qblock-text"><em>Q' + (i+1) + '</em>' + item.q + '</p><div class="scale-row">';
+    SCALE_LABELS.forEach(function(label, v) {
+      html += '<button type="button" class="scale-btn" onclick="selectAnswer(\'' + prefix + '\',' + i + ',' + (v+1) + ',this)">' + label + '</button>';
+    });
+    html += '</div></div>';
+  });
+  el.innerHTML = html;
+}
+
+function selectAnswer(prefix, index, value, btn) {
+  var arr = prefix === 'riasec' ? riasecAnswers : styleAnswers;
+  arr[index] = value;
+  var row = btn.parentElement;
+  row.querySelectorAll('.scale-btn').forEach(function(b){ b.classList.remove('selected'); });
+  btn.classList.add('selected');
+  updateProgress();
+}
+
+function updateProgress() {
+  var total = RIASEC_Q.length + STYLE_Q.length;
+  var done = riasecAnswers.filter(function(a){ return a !== null; }).length +
+             styleAnswers.filter(function(a){ return a !== null; }).length;
+  document.getElementById('progressFill').style.width = Math.round(done/total*100) + '%';
+  document.getElementById('progressCount').textContent = done;
+  var btn = document.getElementById('submitBtn');
+  if (done === total) {
+    btn.disabled = false;
+    btn.textContent = '🔍 Voir mon profil';
+  } else {
+    btn.disabled = true;
+    btn.textContent = '🔍 Voir mon profil (répondez à tout : ' + done + '/' + total + ')';
+  }
+}
+
+/* ═══════════════ SCORING ═══════════════ */
+function computeScores() {
+  var riasec = {R:0,I:0,A:0,S:0,E:0,C:0};
+  var riasecCount = {R:0,I:0,A:0,S:0,E:0,C:0};
+  RIASEC_Q.forEach(function(item, i) { riasec[item.t] += riasecAnswers[i]; riasecCount[item.t]++; });
+
+  var style = {meneur:0,communicant:0,bienveillant:0,rigoureux:0};
+  var styleCount = {meneur:0,communicant:0,bienveillant:0,rigoureux:0};
+  STYLE_Q.forEach(function(item, i) { style[item.t] += styleAnswers[i]; styleCount[item.t]++; });
+
+  var riasecPct = {}, stylePct = {};
+  Object.keys(riasec).forEach(function(k){ riasecPct[k] = Math.round(riasec[k] / (riasecCount[k]*4) * 100); });
+  Object.keys(style).forEach(function(k){ stylePct[k] = Math.round(style[k] / (styleCount[k]*4) * 100); });
+
+  return { riasec: riasec, riasecPct: riasecPct, style: style, stylePct: stylePct };
+}
+
+/* ═══════════════ RADAR SVG ═══════════════ */
+function drawRadar(svgId, axes, pctValues, color) {
+  var svg = document.getElementById(svgId);
+  svg.innerHTML = '';
+  var ns = 'http://www.w3.org/2000/svg';
+  var cx = 160, cy = 160, R = 110;
+  var n = axes.length;
+  function pt(i, r) {
+    var ang = -Math.PI/2 + i * (2*Math.PI/n);
+    return [cx + r*Math.cos(ang), cy + r*Math.sin(ang)];
+  }
+  // grid rings
+  [0.25,0.5,0.75,1].forEach(function(f) {
+    var pts = [];
+    for (var i=0;i<n;i++) { var p = pt(i, R*f); pts.push(p[0]+','+p[1]); }
+    var poly = document.createElementNS(ns,'polygon');
+    poly.setAttribute('points', pts.join(' '));
+    poly.setAttribute('fill','none');
+    poly.setAttribute('stroke', f===1 ? '#475569' : '#334155');
+    poly.setAttribute('stroke-width','1');
+    svg.appendChild(poly);
+  });
+  // axes + labels
+  for (var i=0;i<n;i++) {
+    var p = pt(i, R);
+    var line = document.createElementNS(ns,'line');
+    line.setAttribute('x1',cx); line.setAttribute('y1',cy);
+    line.setAttribute('x2',p[0]); line.setAttribute('y2',p[1]);
+    line.setAttribute('stroke','#334155'); line.setAttribute('stroke-width','1');
+    svg.appendChild(line);
+    var lp = pt(i, R+26);
+    var text = document.createElementNS(ns,'text');
+    text.setAttribute('x', lp[0]); text.setAttribute('y', lp[1]);
+    text.setAttribute('text-anchor','middle');
+    text.setAttribute('font-size','11');
+    text.setAttribute('font-family','Nunito');
+    text.setAttribute('font-weight','700');
+    text.setAttribute('fill','#e2e8f0');
+    text.textContent = axes[i];
+    svg.appendChild(text);
+  }
+  // data polygon
+  var dataPts = [];
+  for (var i=0;i<n;i++) { var p = pt(i, R*(pctValues[i]/100)); dataPts.push(p); }
+  var poly2 = document.createElementNS(ns,'polygon');
+  poly2.setAttribute('points', dataPts.map(function(p){return p[0]+','+p[1];}).join(' '));
+  poly2.setAttribute('fill', color+'33');
+  poly2.setAttribute('stroke', color);
+  poly2.setAttribute('stroke-width','2.5');
+  svg.appendChild(poly2);
+  dataPts.forEach(function(p, i){
+    var c = document.createElementNS(ns,'circle');
+    c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); c.setAttribute('r','3.5');
+    c.setAttribute('fill', color);
+    var title = document.createElementNS(ns,'title');
+    title.textContent = axes[i] + ' : ' + pctValues[i] + '%';
+    c.appendChild(title);
+    svg.appendChild(c);
+  });
+}
+
+/* ═══════════════ RÉSULTATS ═══════════════ */
+function topKeys(pctObj, n) {
+  return Object.keys(pctObj).sort(function(a,b){ return pctObj[b]-pctObj[a]; }).slice(0,n);
+}
+
+function showResults() {
+  var scores = computeScores();
+  renderResultsFromScores(scores, document.getElementById('studentName').value.trim() || 'Élève');
+  document.getElementById('testArea').style.display = 'none';
+  document.getElementById('results').classList.add('show');
+  saveLocal(scores, document.getElementById('studentName').value.trim());
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+
+function renderResultsFromScores(scores, name) {
+  var riasecOrder = ['R','I','A','S','E','C'];
+  var styleOrder = ['meneur','communicant','bienveillant','rigoureux'];
+
+  document.getElementById('resName').textContent = name;
+  document.getElementById('resDate').textContent = 'Profil établi le ' + new Date().toLocaleDateString('fr-FR');
+
+  var topRiasec = topKeys(scores.riasecPct, 3);
+  document.getElementById('hollandCode').textContent = topRiasec.join('');
+
+  drawRadar('radarRiasec', riasecOrder.map(function(k){return RIASEC_INFO[k].name;}), riasecOrder.map(function(k){return scores.riasecPct[k];}), '#a855f7');
+  drawRadar('radarStyle', styleOrder.map(function(k){return STYLE_INFO[k].name.split(' / ')[0];}), styleOrder.map(function(k){return scores.stylePct[k];}), '#f97316');
+
+  // Cartes RIASEC (top 3)
+  var riasecCardsHtml = '';
+  topRiasec.forEach(function(k) {
+    var info = RIASEC_INFO[k];
+    riasecCardsHtml += '<div class="card" style="border-top-color:' + info.color + '"><div class="tagline" style="color:' + info.color + '">' + k + ' — ' + info.name + ' (' + scores.riasecPct[k] + '%)</div><p>' + info.pitch + '</p><ul>' + info.qualities.map(function(q){return '<li>'+q+'</li>';}).join('') + '</ul></div>';
+  });
+  document.getElementById('riasecCards').innerHTML = riasecCardsHtml;
+
+  // Cartes style (top 2)
+  var topStyle = topKeys(scores.stylePct, 2);
+  var styleCardsHtml = '';
+  topStyle.forEach(function(k) {
+    var info = STYLE_INFO[k];
+    styleCardsHtml += '<div class="card" style="border-top-color:' + info.color + '"><div class="tagline" style="color:' + info.color + '">' + info.name + ' (' + scores.stylePct[k] + '%)</div><p>' + info.pitch + '</p><p><strong>Conseil :</strong> ' + info.conseil + '</p></div>';
+  });
+  document.getElementById('styleCards').innerHTML = styleCardsHtml;
+
+  // Synthèse
+  var r1 = RIASEC_INFO[topRiasec[0]], r2 = RIASEC_INFO[topRiasec[1]];
+  var s1 = STYLE_INFO[topStyle[0]];
+  document.getElementById('synthText').innerHTML =
+    'Ton profil dominant est <strong>' + r1.name + '</strong> associé à <strong>' + r2.name + '</strong>. ' + r1.pitch + ' ' + r2.pitch + '<br><br>' +
+    'Côté relation client, ton style principal est <strong>' + s1.name + '</strong> : ' + s1.pitch + '<br><br>' +
+    '<strong>En pratique :</strong> ' + s1.conseil + ' ' + s1.culture;
+
+  // Entreprises (fusion top2 riasec + top1 style, dédoublonnées)
+  var allEnterprises = [].concat(r1.enterprises, r2.enterprises);
+  var seen = {};
+  var uniqueEnterprises = allEnterprises.filter(function(e){ if(seen[e]) return false; seen[e]=true; return true; });
+  var entHtml = '<div class="card" style="border-top-color:' + r1.color + '"><div class="tagline">D\'après ' + r1.name + '</div><ul>' + r1.enterprises.map(function(e){return '<li>'+e+'</li>';}).join('') + '</ul></div>';
+  entHtml += '<div class="card" style="border-top-color:' + r2.color + '"><div class="tagline">D\'après ' + r2.name + '</div><ul>' + r2.enterprises.map(function(e){return '<li>'+e+'</li>';}).join('') + '</ul></div>';
+  entHtml += '<div class="card" style="border-top-color:' + s1.color + '"><div class="tagline">Culture d\'entreprise adaptée à ton style</div><p>' + s1.culture + '</p></div>';
+  document.getElementById('enterpriseCards').innerHTML = entHtml;
+
+  // Mots-clés
+  var kw = [].concat(r1.keywords, r2.keywords, s1.keywords);
+  var seenKw = {};
+  kw = kw.filter(function(w){ if(seenKw[w]) return false; seenKw[w]=true; return true; });
+  document.getElementById('keywordChips').innerHTML = kw.map(function(w){ return '<span class="keyword-chip">' + w + '</span>'; }).join('');
+
+  // Checklist entretien
+  var checklistItems = [
+    "Je peux citer un exemple concret où j'ai fait preuve de " + r1.qualities[0].toLowerCase() + ".",
+    "Je peux expliquer pourquoi le secteur " + (r1.name.toLowerCase()) + " / " + (r2.name.toLowerCase()) + " m'intéresse.",
+    "J'ai préparé 2-3 questions à poser au recruteur sur l'entreprise.",
+    "J'ai identifié 3 enseignes précises où je souhaite postuler.",
+    "Je connais la méthode CAP et les mobiles SONCASE pour illustrer mes réponses.",
+    "J'ai une tenue et une attitude adaptées au secteur visé.",
+    "Je peux résumer mon profil en une phrase (points forts + style de vente)."
+  ];
+  document.getElementById('checklistBox').innerHTML = checklistItems.map(function(item){
+    return '<div class="check-row" onclick="this.classList.toggle(\'done\');this.querySelector(\'.check-box\').textContent=this.classList.contains(\'done\')?\'✓\':\'\'"><div class="check-box"></div>' + item + '</div>';
+  }).join('');
+}
+
+/* ═══════════════ SAUVEGARDE / RESTAURATION ═══════════════ */
+var LS_KEY = 'plomberie_profilpro_v1';
+
+function saveLocal(scores, name) {
+  var payload = {
+    meta: { tool:'Profil Pro CSVCPTH', version:1, date: new Date().toISOString(), nom: name },
+    riasecAnswers: riasecAnswers, styleAnswers: styleAnswers
+  };
+  try { localStorage.setItem(LS_KEY, JSON.stringify(payload)); } catch(e) {}
+}
+
+function checkSavedOnLoad() {
+  var raw;
+  try { raw = localStorage.getItem(LS_KEY); } catch(e) { return; }
+  if (!raw) return;
+  var data;
+  try { data = JSON.parse(raw); } catch(e) { return; }
+  var bar = document.getElementById('savebar');
+  document.getElementById('savebarText').innerHTML = '💾 Un profil enregistré sur cet ordinateur a été trouvé : <strong>' + (data.meta.nom || 'Élève') + '</strong> (' + new Date(data.meta.date).toLocaleDateString('fr-FR') + ').';
+  bar.classList.add('show');
+  bar.dataset.payload = raw;
+}
+
+function restoreSaved() {
+  var bar = document.getElementById('savebar');
+  var data = JSON.parse(bar.dataset.payload);
+  applyImportedData(data);
+}
+
+function dismissSaved() {
+  document.getElementById('savebar').classList.remove('show');
+}
+
+function applyImportedData(data) {
+  riasecAnswers = data.riasecAnswers;
+  styleAnswers = data.styleAnswers;
+  document.getElementById('studentName').value = data.meta.nom || '';
+  reapplySelections();
+  updateProgress();
+  var scores = computeScores();
+  renderResultsFromScores(scores, data.meta.nom || 'Élève');
+  document.getElementById('testArea').style.display = 'none';
+  document.getElementById('results').classList.add('show');
+  document.getElementById('savebar').classList.remove('show');
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+
+function reapplySelections() {
+  document.querySelectorAll('#riasecQuestions .qblock').forEach(function(block, i) {
+    var v = riasecAnswers[i];
+    if (v === null || v === undefined) return;
+    var btns = block.querySelectorAll('.scale-btn');
+    btns[v-1].classList.add('selected');
+  });
+  document.querySelectorAll('#styleQuestions .qblock').forEach(function(block, i) {
+    var v = styleAnswers[i];
+    if (v === null || v === undefined) return;
+    var btns = block.querySelectorAll('.scale-btn');
+    btns[v-1].classList.add('selected');
+  });
+}
+
+function exportJSON() {
+  var name = document.getElementById('studentName').value.trim() || 'Élève';
+  var payload = {
+    meta: { tool:'Profil Pro CSVCPTH', version:1, date: new Date().toISOString(), nom: name },
+    riasecAnswers: riasecAnswers, styleAnswers: styleAnswers
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'profil-pro-' + name.replace(/\s+/g,'_').toLowerCase() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(evt) {
+  var file = evt.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      var data = JSON.parse(e.target.result);
+      if (!data.riasecAnswers || !data.styleAnswers) throw new Error('format invalide');
+      applyImportedData(data);
+    } catch(err) {
+      alert("Ce fichier n'est pas un profil valide.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function restartTest() {
+  riasecAnswers = new Array(RIASEC_Q.length).fill(null);
+  styleAnswers = new Array(STYLE_Q.length).fill(null);
+  document.querySelectorAll('.scale-btn.selected').forEach(function(b){ b.classList.remove('selected'); });
+  document.getElementById('studentName').value = '';
+  updateProgress();
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('testArea').style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ═══════════════ INIT ═══════════════ */
+renderQuestions('riasecQuestions', RIASEC_Q, riasecAnswers, 'riasec');
+renderQuestions('styleQuestions', STYLE_Q, styleAnswers, 'style');
+checkSavedOnLoad();
+</script>
+</body>
+</html>
